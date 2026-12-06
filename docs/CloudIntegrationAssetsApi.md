@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 Assign Cloud Integration Asset to Business Units
 
-Assign a specific Cloud Integration Asset to a list of Business Units
+Assign a specific cloud integration asset to a list of business units.
 
 ### Example
 ```powershell
@@ -225,7 +225,7 @@ Name | Type | Description  | Notes
 
 Delete Custom Property
 
-Delete Custom Property for a specific Cloud Integration Asset.
+Delete a Custom Property for a specific Cloud Integration Asset.
 
 ### Example
 ```powershell
@@ -610,7 +610,7 @@ Name | Type | Description  | Notes
 
 Unassign Cloud Integration Asset from Business Units
 
-Unassign a specific Cloud Integration Asset from a list of Business Units
+Unassign a specific cloud integration asset from a list of business units.
 
 ### Example
 ```powershell

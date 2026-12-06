@@ -23,7 +23,7 @@ List IP addresses and hostnames used by watchTowr for all outbound platform traf
 $Configuration = Get-Configuration
 
 $Region = "US" # String | Filter by region (optional)
-$Whitelist = $true # Boolean | Filter by whitelist status (true for whitelisted items only). (optional)
+$Whitelist = $true # Boolean | Filter by allowlist status (true for allowlisted items only). (optional)
 
 # List Testing Infrastructure
 try {
@@ -39,7 +39,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **Region** | **String**| Filter by region | [optional] 
- **Whitelist** | **Boolean**| Filter by whitelist status (true for whitelisted items only). | [optional] 
+ **Whitelist** | **Boolean**| Filter by allowlist status (true for allowlisted items only). | [optional] 
 
 ### Return type
 

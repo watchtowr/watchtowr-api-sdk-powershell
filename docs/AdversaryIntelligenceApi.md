@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 Get Adversary Details
 
-Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+Get the details of a specific adversary by attacker ID. The `isAffected` flag and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
 ### Example
 ```powershell
@@ -63,7 +63,7 @@ Name | Type | Description  | Notes
 
 List Adversaries
 
-List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user’s business units and the organization’s finding impact threshold.
+List adversaries (threat actors) tracked by the watchTowr Adversary Intelligence engine. The `isAffected` flag is scoped to the requesting user's business units and the organization's finding impact threshold.
 
 ### Example
 ```powershell

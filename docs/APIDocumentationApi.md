@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 Assign API Documentation to Business Units
 
-Assign a specific API Documentation asset to a list of Business Units
+Assign a specific API documentation asset to a list of business units.
 
 ### Example
 ```powershell
@@ -232,7 +232,7 @@ Delete a Custom Property of a specific API Documentation asset.
 # general setting of the PowerShell module, e.g. base URL, authentication, etc
 $Configuration = Get-Configuration
 
-$Id = 789 # Int64 | The asset ID of an API Documentation asset with a custom property to delete. 
+$Id = 789 # Int64 | The asset ID of an API Documentation asset with a custom property to delete.
 $CustomPropertyId = 789 # Int64 | The ID of the custom property to delete.
 
 # Delete Custom Property
@@ -248,7 +248,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **Id** | **Int64**| The asset ID of an API Documentation asset with a custom property to delete.  | 
+ **Id** | **Int64**| The asset ID of an API Documentation asset with a custom property to delete. | 
  **CustomPropertyId** | **Int64**| The ID of the custom property to delete. | 
 
 ### Return type
@@ -601,7 +601,7 @@ Name | Type | Description  | Notes
 
 Unassign API Documentation from Business Units
 
-Unassign a specific API Documentation asset from a list of Business Units
+Unassign a specific API documentation asset from a list of business units.
 
 ### Example
 ```powershell

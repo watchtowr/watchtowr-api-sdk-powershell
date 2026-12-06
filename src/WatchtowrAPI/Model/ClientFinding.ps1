@@ -20,7 +20,7 @@ No description available.
 .PARAMETER Title
 No description available.
 .PARAMETER PlatformUrl
-Link to this finding in the watchTowr platform.
+Link to this finding in the watchTowr Platform.
 .PARAMETER Description
 No description available.
 .PARAMETER Impact
@@ -44,7 +44,7 @@ Finding references from the knowledge base entry, or `""No references.""` when n
 .PARAMETER Status
 No description available.
 .PARAMETER State
-Different from status, this is about tracking how the finding is being handled
+Unlike status, the state tracks how the finding is being handled.
 .PARAMETER CreatedAt
 No description available.
 .PARAMETER Affected

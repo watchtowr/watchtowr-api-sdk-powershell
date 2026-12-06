@@ -26,7 +26,7 @@ This setting manages the Intrusive HTTP Check engine coverage for the asset.
 .PARAMETER CredentialStuffingEnabled
 This setting manages the Credential Stuffing engine coverage for the asset.
 .PARAMETER RapidReactionEnabled
- This setting manages the Rapid Reaction engine coverage for the asset
+This setting manages the Rapid Reaction engine coverage for the asset.
 .OUTPUTS
 
 UpdateClientEngineSettingsDto<PSCustomObject>
@@ -36,52 +36,28 @@ function Initialize-UpdateClientEngineSettingsDto {
     [CmdletBinding()]
     Param (
         [Parameter(Position = 0, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
+        [System.Nullable[Boolean]]
         ${AdversarySightEnabled},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
+        [System.Nullable[Boolean]]
         ${DnsBruteforcingEnabled},
         [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
+        [System.Nullable[Boolean]]
         ${AutomatedRedTeamingEnabled},
         [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
+        [System.Nullable[Boolean]]
         ${IntrusiveHttpChecksEnabled},
         [Parameter(Position = 4, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
+        [System.Nullable[Boolean]]
         ${CredentialStuffingEnabled},
         [Parameter(Position = 5, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
+        [System.Nullable[Boolean]]
         ${RapidReactionEnabled}
     )
 
     Process {
         'Creating PSCustomObject: WatchtowrAPI => UpdateClientEngineSettingsDto' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
-
-        if ($null -eq $AdversarySightEnabled) {
-            throw "invalid value for 'AdversarySightEnabled', 'AdversarySightEnabled' cannot be null."
-        }
-
-        if ($null -eq $DnsBruteforcingEnabled) {
-            throw "invalid value for 'DnsBruteforcingEnabled', 'DnsBruteforcingEnabled' cannot be null."
-        }
-
-        if ($null -eq $AutomatedRedTeamingEnabled) {
-            throw "invalid value for 'AutomatedRedTeamingEnabled', 'AutomatedRedTeamingEnabled' cannot be null."
-        }
-
-        if ($null -eq $IntrusiveHttpChecksEnabled) {
-            throw "invalid value for 'IntrusiveHttpChecksEnabled', 'IntrusiveHttpChecksEnabled' cannot be null."
-        }
-
-        if ($null -eq $CredentialStuffingEnabled) {
-            throw "invalid value for 'CredentialStuffingEnabled', 'CredentialStuffingEnabled' cannot be null."
-        }
-
-        if ($null -eq $RapidReactionEnabled) {
-            throw "invalid value for 'RapidReactionEnabled', 'RapidReactionEnabled' cannot be null."
-        }
 
 
         $PSO = [PSCustomObject]@{
@@ -135,42 +111,38 @@ function ConvertFrom-JsonToUpdateClientEngineSettingsDto {
             }
         }
 
-        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
-            throw "Error! Empty JSON cannot be serialized due to the required property 'adversarySightEnabled' missing."
-        }
-
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "adversarySightEnabled"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'adversarySightEnabled' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "adversarySightEnabled"))) { #optional property not found
+            $AdversarySightEnabled = $null
         } else {
             $AdversarySightEnabled = $JsonParameters.PSobject.Properties["adversarySightEnabled"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dnsBruteforcingEnabled"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'dnsBruteforcingEnabled' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dnsBruteforcingEnabled"))) { #optional property not found
+            $DnsBruteforcingEnabled = $null
         } else {
             $DnsBruteforcingEnabled = $JsonParameters.PSobject.Properties["dnsBruteforcingEnabled"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "automatedRedTeamingEnabled"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'automatedRedTeamingEnabled' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "automatedRedTeamingEnabled"))) { #optional property not found
+            $AutomatedRedTeamingEnabled = $null
         } else {
             $AutomatedRedTeamingEnabled = $JsonParameters.PSobject.Properties["automatedRedTeamingEnabled"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "intrusiveHttpChecksEnabled"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'intrusiveHttpChecksEnabled' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "intrusiveHttpChecksEnabled"))) { #optional property not found
+            $IntrusiveHttpChecksEnabled = $null
         } else {
             $IntrusiveHttpChecksEnabled = $JsonParameters.PSobject.Properties["intrusiveHttpChecksEnabled"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "credentialStuffingEnabled"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'credentialStuffingEnabled' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "credentialStuffingEnabled"))) { #optional property not found
+            $CredentialStuffingEnabled = $null
         } else {
             $CredentialStuffingEnabled = $JsonParameters.PSobject.Properties["credentialStuffingEnabled"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "rapidReactionEnabled"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'rapidReactionEnabled' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "rapidReactionEnabled"))) { #optional property not found
+            $RapidReactionEnabled = $null
         } else {
             $RapidReactionEnabled = $JsonParameters.PSobject.Properties["rapidReactionEnabled"].value
         }

@@ -18,7 +18,7 @@ No description available.
 .PARAMETER BusinessUnitIds
 List of business unit IDs to assign the asset to.
 .PARAMETER CascadeSubdomain
-Cascade business units to domain's subdomains
+Cascade business units to the domain's subdomains.
 .PARAMETER CascadeIp
 Cascade business units to the domain's IP addresses
 .OUTPUTS

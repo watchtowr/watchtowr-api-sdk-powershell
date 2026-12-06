@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 Assign Package Manager to Business Units
 
-Assign a specific Package Manager asset to a list of Business Units
+Assign a specific package manager asset to a list of business units.
 
 ### Example
 ```powershell
@@ -601,7 +601,7 @@ Name | Type | Description  | Notes
 
 Unassign Package Manager from Business Units
 
-Unassign a specific Package Manager asset from a list of Business Units
+Unassign a specific package manager asset from a list of business units.
 
 ### Example
 ```powershell

@@ -16,13 +16,13 @@ No summary available.
 No description available.
 
 .PARAMETER Org
-org
+Organization of the registrant.
 .PARAMETER City
-city
+City of the registrant.
 .PARAMETER Name
-name
+Name of the registrant.
 .PARAMETER State
-state
+State or province of the registrant.
 .PARAMETER Dnssec
 No description available.
 .PARAMETER Emails
@@ -30,27 +30,27 @@ No description available.
 .PARAMETER Status
 No description available.
 .PARAMETER Address
-address
+Street address of the registrant.
 .PARAMETER Country
-country
+Country of the registrant.
 .PARAMETER Zipcode
-zipcode
+Postal code of the registrant.
 .PARAMETER Registrar
-registrar
+Registrar of the domain.
 .PARAMETER DomainName
-domain_name
+Domain name.
 .PARAMETER NameServers
 No description available.
 .PARAMETER ReferralUrl
-referral_url
+Referral URL of the registrar.
 .PARAMETER WhoisServer
-whois_server
+WHOIS server of the registrar.
 .PARAMETER CreationDate
 No description available.
 .PARAMETER ExpirationDate
 No description available.
 .PARAMETER Message
-Explains why no whois record is present. When set, it is the only field returned.
+Explains why no WHOIS record is present. When set, it is the only field returned.
 .OUTPUTS
 
 WhoisDataObject<PSCustomObject>

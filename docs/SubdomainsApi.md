@@ -716,7 +716,7 @@ $Configuration = Get-Configuration
 
 $Id = 789 # Int64 | The asset ID of the subdomain to unassign.
 $BusinessUnitIds = "MyBusinessUnitIds" # String[] | List of comma-separated business unit IDs to unassign from the asset.
-$CascadeSubdomain = "MyCascadeSubdomain" # String | Cascade business units to domain's subdomains
+$CascadeSubdomain = "MyCascadeSubdomain" # String | Cascade business units to the domain's subdomains.
 $CascadeIp = "MyCascadeIp" # String | Cascade business units to the domain's IP addresses
 
 # Unassign Subdomain from Business Units
@@ -734,7 +734,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **Id** | **Int64**| The asset ID of the subdomain to unassign. | 
  **BusinessUnitIds** | [**String[]**](String.md)| List of comma-separated business unit IDs to unassign from the asset. | 
- **CascadeSubdomain** | **String**| Cascade business units to domain&#39;s subdomains | 
+ **CascadeSubdomain** | **String**| Cascade business units to the domain&#39;s subdomains. | 
  **CascadeIp** | **String**| Cascade business units to the domain&#39;s IP addresses | 
 
 ### Return type

@@ -18,7 +18,7 @@ No description available.
 .PARAMETER RoleType
 Role type to assign to the user
 .PARAMETER BusinessUnitIds
-Business Unit IDs to assign (required for BU_USER roles)
+Business unit IDs to assign. Required when `roleType` is `BU_USER` or `BU_USER_READ_ONLY`.
 .PARAMETER Locked
 Whether the user is locked (prevented from logging in). `true` on a user locked by failed logins turns it into an admin lock: their sessions end, and a password reset no longer unlocks them.
 .OUTPUTS

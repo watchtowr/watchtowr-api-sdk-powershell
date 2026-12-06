@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Delete User
 
-Delete a user from the platform. This action is irreversible. Administrator role required.
+Delete a user from the platform. This action is irreversible. Admin role required.
 
 ### Example
 ```powershell
@@ -64,7 +64,7 @@ Name | Type | Description  | Notes
 
 Get User Details
 
-Get detailed information about a specific user. Administrator role required.
+Get detailed information about a specific user. Admin role required.
 
 ### Example
 ```powershell
@@ -111,7 +111,7 @@ Name | Type | Description  | Notes
 
 Invite Users
 
-Invite new users to the platform. Sends invitation emails to the specified email addresses. Administrator role required.
+Invite new users to the platform. Sends invitation emails to the specified email addresses. Admin role required.
 
 ### Example
 ```powershell
@@ -167,7 +167,7 @@ Name | Type | Description  | Notes
 
 List Users
 
-Get a paginated list of users with filtering. Administrator role required.
+Get a paginated list of users with filtering. Admin role required.
 
 ### Example
 ```powershell
@@ -178,7 +178,7 @@ $Page = 1 # Decimal | The page number for paginated results. If the page field i
 $PageSize = 10 # Decimal | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. (optional)
 $Name = "John Doe" # String | Search by user name (optional)
 $Title = "Security Manager" # String | Search by user title (optional)
-$Status = "Active" # String[] | Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys (optional)
+$Status = "Active" # String[] | Filter by user status. Accepts a comma-separated list (`status=Active,Locked`) or repeated keys. (optional)
 $RoleIds = 0 # Decimal[] | Filter by role IDs. Accepts a comma-separated list (`roleIds=1,2`) or repeated keys (`roleIds=1&roleIds=2`). (optional)
 $CreatedFrom = "2023-01-01T00:00:00Z" # String | Filter by creation date start (optional)
 $CreatedTo = "2023-12-31T23:59:59Z" # String | Filter by creation date end (optional)
@@ -200,7 +200,7 @@ Name | Type | Description  | Notes
  **PageSize** | **Decimal**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 30. | [optional] 
  **Name** | **String**| Search by user name | [optional] 
  **Title** | **String**| Search by user title | [optional] 
- **Status** | [**String[]**](String.md)| Filter by user status. Accepts a comma-separated list (&#x60;status&#x3D;Active,Locked&#x60;) or repeated keys | [optional] 
+ **Status** | [**String[]**](String.md)| Filter by user status. Accepts a comma-separated list (&#x60;status&#x3D;Active,Locked&#x60;) or repeated keys. | [optional] 
  **RoleIds** | [**Decimal[]**](Decimal.md)| Filter by role IDs. Accepts a comma-separated list (&#x60;roleIds&#x3D;1,2&#x60;) or repeated keys (&#x60;roleIds&#x3D;1&amp;roleIds&#x3D;2&#x60;). | [optional] 
  **CreatedFrom** | **String**| Filter by creation date start | [optional] 
  **CreatedTo** | **String**| Filter by creation date end | [optional] 
@@ -229,7 +229,7 @@ Name | Type | Description  | Notes
 
 Update User
 
-Update user details including locked status, role, and business unit assignments. Administrator role required.
+Update user details including locked status, role, and business unit assignments. Admin role required.
 
 ### Example
 ```powershell

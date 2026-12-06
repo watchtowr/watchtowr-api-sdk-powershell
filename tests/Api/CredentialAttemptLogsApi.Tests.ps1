@@ -9,7 +9,7 @@
 Describe -tag 'WatchtowrAPI' -name 'CredentialAttemptLogsApi' {
     Context 'Get-ListCredentialAttemptLogs' {
         It 'Test Get-ListCredentialAttemptLogs' {
-            #$TestResult = Get-ListCredentialAttemptLogs -Page "TEST_VALUE" -PageSize "TEST_VALUE" -Technologies "TEST_VALUE" -AssetName "TEST_VALUE" -Username "TEST_VALUE" -Statuses "TEST_VALUE" -CreatedFrom "TEST_VALUE" -CreatedTo "TEST_VALUE" -SortBy "TEST_VALUE" -SortOrder "TEST_VALUE" -Sources "TEST_VALUE" -BusinessUnitIds "TEST_VALUE"
+            #$TestResult = Get-ListCredentialAttemptLogs -Page "TEST_VALUE" -PageSize "TEST_VALUE" -Technologies "TEST_VALUE" -AssetName "TEST_VALUE" -Username "TEST_VALUE" -Statuses "TEST_VALUE" -CreatedFrom "TEST_VALUE" -CreatedTo "TEST_VALUE" -SortBy "TEST_VALUE" -SortOrder "TEST_VALUE" -Sources "TEST_VALUE" -StealerId "TEST_VALUE" -BusinessUnitIds "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

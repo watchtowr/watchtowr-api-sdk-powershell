@@ -16,7 +16,7 @@ No summary available.
 No description available.
 
 .PARAMETER Enabled
-Current whitelisting status
+Current allowlisting status
 .OUTPUTS
 
 WhitelistStatusData<PSCustomObject>

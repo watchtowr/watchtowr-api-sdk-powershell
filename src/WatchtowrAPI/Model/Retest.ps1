@@ -16,7 +16,7 @@ No summary available.
 No description available.
 
 .PARAMETER RetestRemaining
-The number of remaining test cases 
+The number of remaining test cases.
 .PARAMETER CurrentRetest
 No description available.
 .OUTPUTS

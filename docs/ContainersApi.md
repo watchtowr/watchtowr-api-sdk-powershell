@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 Assign Container to Business Units
 
-Assign a specific Container asset to a list of Business Units
+Assign a specific container asset to a list of business units.
 
 ### Example
 ```powershell
@@ -601,7 +601,7 @@ Name | Type | Description  | Notes
 
 Unassign Container from Business Units
 
-Unassign a specific Container asset from a list of Business Units
+Unassign a specific container asset from a list of business units.
 
 ### Example
 ```powershell

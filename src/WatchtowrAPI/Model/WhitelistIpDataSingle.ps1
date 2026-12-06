@@ -16,7 +16,7 @@ No summary available.
 No description available.
 
 .PARAMETER VarData
-Whitelisted IP details
+Allowlisted IP details
 .OUTPUTS
 
 WhitelistIpDataSingle<PSCustomObject>

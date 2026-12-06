@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **Suppressed** | **Boolean** | Whether the Point of Interest is suppressed | 
 **SuppressedAt** | **System.DateTime** | Suppressed at timestamp | [optional] 
 **IsPermanentSuppression** | **Boolean** | Whether the Point of Interest is permanently suppressed | [optional] 
-**FindingId** | **Int64** | Finding ID if the POI has been converted to a finding | [optional] 
+**FindingId** | **Int64** | Finding ID if the PoI has been converted to a finding. | [optional] 
 
 ## Examples
 

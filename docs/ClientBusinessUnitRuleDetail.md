@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **IntegrationId** | **Int64** | Integration ID (deprecated — use integrations[0].integration_id instead) | [optional] 
 **Integrations** | [**ClientIntegrationItemDto[]**](ClientIntegrationItemDto.md) | List of integrations matched by this rule | [optional] 
 **IncludeAllIntegrations** | **Boolean** | Whether to include all integrations | 
-**CreatedAt** | **System.DateTime** | Created At | 
+**CreatedAt** | **System.DateTime** | Created at | 
 
 ## Examples
 

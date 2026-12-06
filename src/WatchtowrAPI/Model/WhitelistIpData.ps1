@@ -22,7 +22,7 @@ IP address or CIDR range
 .PARAMETER Description
 Description of the IP address
 .PARAMETER EnabledFor
-Whitelisting scope this IP applies to
+Allowlisting scope this IP applies to
 .PARAMETER CreatedAt
 Creation timestamp
 .PARAMETER UpdatedAt

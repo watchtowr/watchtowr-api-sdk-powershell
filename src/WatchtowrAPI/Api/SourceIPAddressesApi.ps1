@@ -19,7 +19,7 @@ No description available.
 Filter by region
 
 .PARAMETER Whitelist
-Filter by whitelist status (true for whitelisted items only).
+Filter by allowlist status (true for allowlisted items only).
 
 .PARAMETER WithHttpInfo
 

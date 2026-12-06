@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **Int64** |  | 
 **Title** | **String** |  | 
-**PlatformUrl** | **String** | Link to this finding in the watchTowr platform. | 
+**PlatformUrl** | **String** | Link to this finding in the watchTowr Platform. | 
 **Description** | **String** |  | 
 **Impact** | **String** |  | 
 **FindingImpact** | **String** |  | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **Cvssv3Metrics** | **String** |  | 
 **References** | **String** | Finding references from the knowledge base entry, or &#x60;&quot;&quot;No references.&quot;&quot;&#x60; when none exist. | 
 **Status** | **String** |  | 
-**State** | **String** | Different from status, this is about tracking how the finding is being handled | [optional] 
+**State** | **String** | Unlike status, the state tracks how the finding is being handled. | [optional] 
 **CreatedAt** | **System.DateTime** |  | 
 **Affected** | [**ClientFindingAffected**](ClientFindingAffected.md) | Affected asset envelope. The asset object is nested under &#x60;data&#x60;; shape varies by asset type. | 
 **CveId** | **String** |  | [optional] 

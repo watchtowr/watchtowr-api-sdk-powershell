@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 Assign SaaS Platform to Business Units
 
-Assign a specific SaaS Platform asset to a list of Business Units
+Assign a specific SaaS platform asset to a list of business units.
 
 ### Example
 ```powershell
@@ -601,7 +601,7 @@ Name | Type | Description  | Notes
 
 Unassign SaaS Platform from Business Units
 
-Unassign a specific SaaS Platform asset from a list of Business Units
+Unassign a specific SaaS platform asset from a list of business units.
 
 ### Example
 ```powershell

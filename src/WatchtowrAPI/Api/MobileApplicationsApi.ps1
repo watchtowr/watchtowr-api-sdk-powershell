@@ -9,14 +9,14 @@
 <#
 .SYNOPSIS
 
-Assign Mobile App to Business Units
+Assign Mobile Application to Business Units
 
 .DESCRIPTION
 
 No description available.
 
 .PARAMETER Id
-The Mobile App asset's ID.
+The Mobile Application asset's ID.
 
 .PARAMETER AssetBusinessUnitIdsDTO
 No description available.
@@ -1021,7 +1021,7 @@ Set Criticality
 No description available.
 
 .PARAMETER Id
-The asset ID of the Mobile App to set criticality for.
+The asset ID of the Mobile Application to set criticality for.
 
 .PARAMETER SetCriticalityDto
 No description available.
@@ -1107,14 +1107,14 @@ function Set-CriticalityMobileApp {
 <#
 .SYNOPSIS
 
-Unassign Mobile App from Business Units
+Unassign Mobile Application from Business Units
 
 .DESCRIPTION
 
 No description available.
 
 .PARAMETER Id
-The Mobile App asset's ID.
+The Mobile Application asset's ID.
 
 .PARAMETER BusinessUnitIds
 List of comma-separated business unit IDs to unassign from the asset.

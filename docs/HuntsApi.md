@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 List Hunts
 
-List all available hunt assets, ordered by creation date.
+List all available hunts, ordered by creation date.
 
 ### Example
 ```powershell
@@ -44,7 +44,7 @@ $CreatedFrom = (Get-Date) # System.DateTime | Filter hunts created after a given
 $CreatedTo = (Get-Date) # System.DateTime | Filter hunts created before a given date and time. (optional)
 $UpdatedFrom = (Get-Date) # System.DateTime | Filter hunts updated after a given date and time. (optional)
 $UpdatedTo = (Get-Date) # System.DateTime | Filter hunts updated before a given date and time. (optional)
-$ResourceFilter = "hasAssetsOrFindings" # String | General (optional)
+$ResourceFilter = "hasAssetsOrFindings" # String | Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`. (optional)
 $Resolved = $true # Boolean | Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts. (optional)
 $IsUnacknowledged = $true # Boolean | Deprecated. This parameter has no effect and is ignored. (optional)
 
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
  **CreatedTo** | **System.DateTime**| Filter hunts created before a given date and time. | [optional] 
  **UpdatedFrom** | **System.DateTime**| Filter hunts updated after a given date and time. | [optional] 
  **UpdatedTo** | **System.DateTime**| Filter hunts updated before a given date and time. | [optional] 
- **ResourceFilter** | **String**| General | [optional] 
+ **ResourceFilter** | **String**| Filter hunts by their results: &#x60;hasAssetsOrFindings&#x60;, &#x60;hasFindings&#x60;, &#x60;investigate&#x60;, or &#x60;notAffected&#x60;. | [optional] 
  **Resolved** | **Boolean**| Filter hunts by resolution status. &#x60;true&#x60; returns resolved hunts, &#x60;false&#x60; returns unresolved hunts. | [optional] 
  **IsUnacknowledged** | **Boolean**| Deprecated. This parameter has no effect and is ignored. | [optional] 
 

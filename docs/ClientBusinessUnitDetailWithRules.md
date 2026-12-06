@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **Type** | **String** | Business unit type | 
 **ParentId** | **Int64** | Parent business unit ID | [optional] 
 **UserIds** | **Int64[]** | Array of user IDs assigned to this business unit | [optional] 
-**CreatedAt** | **System.DateTime** | Created At | 
-**UpdatedAt** | **System.DateTime** | Updated At | 
+**CreatedAt** | **System.DateTime** | Created at | 
+**UpdatedAt** | **System.DateTime** | Updated at | 
 **Rules** | [**SystemCollectionsHashtable**](.md) | Paginated rules for this business unit | 
 
 ## Examples

@@ -16,7 +16,7 @@ No summary available.
 No description available.
 
 .PARAMETER Ip
-IP address or CIDR range to whitelist
+IP address or CIDR range to allowlist
 .PARAMETER Description
 Description of the IP address
 .OUTPUTS

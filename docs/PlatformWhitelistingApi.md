@@ -4,18 +4,18 @@ All URIs are relative to *https://your-tenant-id.sg.client.watchtowr.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**New-PlatformApiWhitelistIp**](PlatformWhitelistingApi.md#New-PlatformApiWhitelistIp) | **POST** /api/client/platform/whitelisting/api | Add API Whitelisted IP
-[**New-PlatformDashboardWhitelistIp**](PlatformWhitelistingApi.md#New-PlatformDashboardWhitelistIp) | **POST** /api/client/platform/whitelisting/dashboard | Add Dashboard Whitelisted IP
-[**Invoke-DeletePlatformApiWhitelistIp**](PlatformWhitelistingApi.md#Invoke-DeletePlatformApiWhitelistIp) | **DELETE** /api/client/platform/whitelisting/api/{id} | Remove API Whitelisted IP
-[**Invoke-DeletePlatformDashboardWhitelistIp**](PlatformWhitelistingApi.md#Invoke-DeletePlatformDashboardWhitelistIp) | **DELETE** /api/client/platform/whitelisting/dashboard/{id} | Remove Dashboard Whitelisted IP
-[**Get-PlatformApiWhitelistIps**](PlatformWhitelistingApi.md#Get-PlatformApiWhitelistIps) | **GET** /api/client/platform/whitelisting/api | List API Whitelisted IPs
-[**Get-PlatformApiWhitelistStatus**](PlatformWhitelistingApi.md#Get-PlatformApiWhitelistStatus) | **GET** /api/client/platform/whitelisting/api/status | Get API Whitelisting Status
-[**Get-PlatformDashboardWhitelistIps**](PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistIps) | **GET** /api/client/platform/whitelisting/dashboard | List Dashboard Whitelisted IPs
-[**Get-PlatformDashboardWhitelistStatus**](PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistStatus) | **GET** /api/client/platform/whitelisting/dashboard/status | Get Dashboard Whitelisting Status
-[**Update-PlatformApiWhitelistIp**](PlatformWhitelistingApi.md#Update-PlatformApiWhitelistIp) | **PUT** /api/client/platform/whitelisting/api/{id} | Update API Whitelisted IP
-[**Update-PlatformApiWhitelistStatus**](PlatformWhitelistingApi.md#Update-PlatformApiWhitelistStatus) | **PUT** /api/client/platform/whitelisting/api/status | Update API Whitelisting Status
-[**Update-PlatformDashboardWhitelistIp**](PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistIp) | **PUT** /api/client/platform/whitelisting/dashboard/{id} | Update Dashboard Whitelisted IP
-[**Update-PlatformDashboardWhitelistStatus**](PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistStatus) | **PUT** /api/client/platform/whitelisting/dashboard/status | Update Dashboard Whitelisting Status
+[**New-PlatformApiWhitelistIp**](PlatformWhitelistingApi.md#New-PlatformApiWhitelistIp) | **POST** /api/client/platform/whitelisting/api | Add API Allowlisted IP
+[**New-PlatformDashboardWhitelistIp**](PlatformWhitelistingApi.md#New-PlatformDashboardWhitelistIp) | **POST** /api/client/platform/whitelisting/dashboard | Add Dashboard Allowlisted IP
+[**Invoke-DeletePlatformApiWhitelistIp**](PlatformWhitelistingApi.md#Invoke-DeletePlatformApiWhitelistIp) | **DELETE** /api/client/platform/whitelisting/api/{id} | Remove API Allowlisted IP
+[**Invoke-DeletePlatformDashboardWhitelistIp**](PlatformWhitelistingApi.md#Invoke-DeletePlatformDashboardWhitelistIp) | **DELETE** /api/client/platform/whitelisting/dashboard/{id} | Remove Dashboard Allowlisted IP
+[**Get-PlatformApiWhitelistIps**](PlatformWhitelistingApi.md#Get-PlatformApiWhitelistIps) | **GET** /api/client/platform/whitelisting/api | List API Allowlisted IPs
+[**Get-PlatformApiWhitelistStatus**](PlatformWhitelistingApi.md#Get-PlatformApiWhitelistStatus) | **GET** /api/client/platform/whitelisting/api/status | Get API Allowlisting Status
+[**Get-PlatformDashboardWhitelistIps**](PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistIps) | **GET** /api/client/platform/whitelisting/dashboard | List Dashboard Allowlisted IPs
+[**Get-PlatformDashboardWhitelistStatus**](PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistStatus) | **GET** /api/client/platform/whitelisting/dashboard/status | Get Dashboard Allowlisting Status
+[**Update-PlatformApiWhitelistIp**](PlatformWhitelistingApi.md#Update-PlatformApiWhitelistIp) | **PUT** /api/client/platform/whitelisting/api/{id} | Update API Allowlisted IP
+[**Update-PlatformApiWhitelistStatus**](PlatformWhitelistingApi.md#Update-PlatformApiWhitelistStatus) | **PUT** /api/client/platform/whitelisting/api/status | Update API Allowlisting Status
+[**Update-PlatformDashboardWhitelistIp**](PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistIp) | **PUT** /api/client/platform/whitelisting/dashboard/{id} | Update Dashboard Allowlisted IP
+[**Update-PlatformDashboardWhitelistStatus**](PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistStatus) | **PUT** /api/client/platform/whitelisting/dashboard/status | Update Dashboard Allowlisting Status
 
 
 <a id="New-PlatformApiWhitelistIp"></a>
@@ -23,9 +23,9 @@ Method | HTTP request | Description
 > WhitelistIpDataSingle New-PlatformApiWhitelistIp<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-CreateOrganisationWhitelistIpDto] <PSCustomObject><br>
 
-Add API Whitelisted IP
+Add API Allowlisted IP
 
-Add a new IP address to the API whitelist. Admin role required.
+Add a new IP address to the API allowlist. Admin role required.
 
 ### Example
 ```powershell
@@ -34,7 +34,7 @@ $Configuration = Get-Configuration
 
 $CreateOrganisationWhitelistIpDto = Initialize-CreateOrganisationWhitelistIpDto -Ip "192.168.1.1" -Description "Office network" # CreateOrganisationWhitelistIpDto | 
 
-# Add API Whitelisted IP
+# Add API Allowlisted IP
 try {
     $Result = New-PlatformApiWhitelistIp -CreateOrganisationWhitelistIpDto $CreateOrganisationWhitelistIpDto
 } catch {
@@ -69,9 +69,9 @@ Name | Type | Description  | Notes
 > WhitelistIpDataSingle New-PlatformDashboardWhitelistIp<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-CreateOrganisationWhitelistIpDto] <PSCustomObject><br>
 
-Add Dashboard Whitelisted IP
+Add Dashboard Allowlisted IP
 
-Add a new IP address to the dashboard whitelist. Admin role required.
+Add a new IP address to the dashboard allowlist. Admin role required.
 
 ### Example
 ```powershell
@@ -80,7 +80,7 @@ $Configuration = Get-Configuration
 
 $CreateOrganisationWhitelistIpDto = Initialize-CreateOrganisationWhitelistIpDto -Ip "192.168.1.1" -Description "Office network" # CreateOrganisationWhitelistIpDto | 
 
-# Add Dashboard Whitelisted IP
+# Add Dashboard Allowlisted IP
 try {
     $Result = New-PlatformDashboardWhitelistIp -CreateOrganisationWhitelistIpDto $CreateOrganisationWhitelistIpDto
 } catch {
@@ -115,9 +115,9 @@ Name | Type | Description  | Notes
 > DeleteWhitelistIpData Invoke-DeletePlatformApiWhitelistIp<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Id] <Int64><br>
 
-Remove API Whitelisted IP
+Remove API Allowlisted IP
 
-Remove an IP address from the API whitelist. Admin role required.
+Remove an IP address from the API allowlist. Admin role required.
 
 ### Example
 ```powershell
@@ -126,7 +126,7 @@ $Configuration = Get-Configuration
 
 $Id = 789 # Int64 | 
 
-# Remove API Whitelisted IP
+# Remove API Allowlisted IP
 try {
     $Result = Invoke-DeletePlatformApiWhitelistIp -Id $Id
 } catch {
@@ -161,9 +161,9 @@ Name | Type | Description  | Notes
 > DeleteWhitelistIpData Invoke-DeletePlatformDashboardWhitelistIp<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Id] <Int64><br>
 
-Remove Dashboard Whitelisted IP
+Remove Dashboard Allowlisted IP
 
-Remove an IP address from the dashboard whitelist. Admin role required.
+Remove an IP address from the dashboard allowlist. Admin role required.
 
 ### Example
 ```powershell
@@ -172,7 +172,7 @@ $Configuration = Get-Configuration
 
 $Id = 789 # Int64 | 
 
-# Remove Dashboard Whitelisted IP
+# Remove Dashboard Allowlisted IP
 try {
     $Result = Invoke-DeletePlatformDashboardWhitelistIp -Id $Id
 } catch {
@@ -206,9 +206,9 @@ Name | Type | Description  | Notes
 # **Get-PlatformApiWhitelistIps**
 > WhitelistIpListData Get-PlatformApiWhitelistIps<br>
 
-List API Whitelisted IPs
+List API Allowlisted IPs
 
-Get all IP addresses whitelisted for API access. Admin role required.
+Get all IP addresses allowlisted for API access. Admin role required.
 
 ### Example
 ```powershell
@@ -216,7 +216,7 @@ Get all IP addresses whitelisted for API access. Admin role required.
 $Configuration = Get-Configuration
 
 
-# List API Whitelisted IPs
+# List API Allowlisted IPs
 try {
     $Result = Get-PlatformApiWhitelistIps
 } catch {
@@ -247,9 +247,9 @@ This endpoint does not need any parameter.
 # **Get-PlatformApiWhitelistStatus**
 > WhitelistStatusData Get-PlatformApiWhitelistStatus<br>
 
-Get API Whitelisting Status
+Get API Allowlisting Status
 
-Get the current status of API IP whitelisting. Admin role required.
+Get the current status of API IP allowlisting. Admin role required.
 
 ### Example
 ```powershell
@@ -257,7 +257,7 @@ Get the current status of API IP whitelisting. Admin role required.
 $Configuration = Get-Configuration
 
 
-# Get API Whitelisting Status
+# Get API Allowlisting Status
 try {
     $Result = Get-PlatformApiWhitelistStatus
 } catch {
@@ -288,9 +288,9 @@ This endpoint does not need any parameter.
 # **Get-PlatformDashboardWhitelistIps**
 > WhitelistIpListData Get-PlatformDashboardWhitelistIps<br>
 
-List Dashboard Whitelisted IPs
+List Dashboard Allowlisted IPs
 
-Get all IP addresses whitelisted for dashboard access. Admin role required.
+Get all IP addresses allowlisted for dashboard access. Admin role required.
 
 ### Example
 ```powershell
@@ -298,7 +298,7 @@ Get all IP addresses whitelisted for dashboard access. Admin role required.
 $Configuration = Get-Configuration
 
 
-# List Dashboard Whitelisted IPs
+# List Dashboard Allowlisted IPs
 try {
     $Result = Get-PlatformDashboardWhitelistIps
 } catch {
@@ -329,9 +329,9 @@ This endpoint does not need any parameter.
 # **Get-PlatformDashboardWhitelistStatus**
 > WhitelistStatusData Get-PlatformDashboardWhitelistStatus<br>
 
-Get Dashboard Whitelisting Status
+Get Dashboard Allowlisting Status
 
-Get the current status of dashboard IP whitelisting. Admin role required.
+Get the current status of dashboard IP allowlisting. Admin role required.
 
 ### Example
 ```powershell
@@ -339,7 +339,7 @@ Get the current status of dashboard IP whitelisting. Admin role required.
 $Configuration = Get-Configuration
 
 
-# Get Dashboard Whitelisting Status
+# Get Dashboard Allowlisting Status
 try {
     $Result = Get-PlatformDashboardWhitelistStatus
 } catch {
@@ -372,9 +372,9 @@ This endpoint does not need any parameter.
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Id] <Int64><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-UpdateOrganisationWhitelistIpDto] <PSCustomObject><br>
 
-Update API Whitelisted IP
+Update API Allowlisted IP
 
-Update an existing API whitelisted IP address. Admin role required.
+Update an existing API allowlisted IP address. Admin role required.
 
 ### Example
 ```powershell
@@ -384,7 +384,7 @@ $Configuration = Get-Configuration
 $Id = 789 # Int64 | 
 $UpdateOrganisationWhitelistIpDto = Initialize-UpdateOrganisationWhitelistIpDto -Ip "192.168.1.1" -Description "Office network" # UpdateOrganisationWhitelistIpDto | 
 
-# Update API Whitelisted IP
+# Update API Allowlisted IP
 try {
     $Result = Update-PlatformApiWhitelistIp -Id $Id -UpdateOrganisationWhitelistIpDto $UpdateOrganisationWhitelistIpDto
 } catch {
@@ -420,9 +420,9 @@ Name | Type | Description  | Notes
 > WhitelistStatusData Update-PlatformApiWhitelistStatus<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-WhitelistStatusDto] <PSCustomObject><br>
 
-Update API Whitelisting Status
+Update API Allowlisting Status
 
-Enable or disable API IP whitelisting. Admin role required.
+Enable or disable API IP allowlisting. Admin role required.
 
 ### Example
 ```powershell
@@ -431,7 +431,7 @@ $Configuration = Get-Configuration
 
 $WhitelistStatusDto = Initialize-WhitelistStatusDto -Enabled $true # WhitelistStatusDto | 
 
-# Update API Whitelisting Status
+# Update API Allowlisting Status
 try {
     $Result = Update-PlatformApiWhitelistStatus -WhitelistStatusDto $WhitelistStatusDto
 } catch {
@@ -467,9 +467,9 @@ Name | Type | Description  | Notes
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Id] <Int64><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-UpdateOrganisationWhitelistIpDto] <PSCustomObject><br>
 
-Update Dashboard Whitelisted IP
+Update Dashboard Allowlisted IP
 
-Update an existing dashboard whitelisted IP address. Admin role required.
+Update an existing dashboard allowlisted IP address. Admin role required.
 
 ### Example
 ```powershell
@@ -479,7 +479,7 @@ $Configuration = Get-Configuration
 $Id = 789 # Int64 | 
 $UpdateOrganisationWhitelistIpDto = Initialize-UpdateOrganisationWhitelistIpDto -Ip "192.168.1.1" -Description "Office network" # UpdateOrganisationWhitelistIpDto | 
 
-# Update Dashboard Whitelisted IP
+# Update Dashboard Allowlisted IP
 try {
     $Result = Update-PlatformDashboardWhitelistIp -Id $Id -UpdateOrganisationWhitelistIpDto $UpdateOrganisationWhitelistIpDto
 } catch {
@@ -515,9 +515,9 @@ Name | Type | Description  | Notes
 > WhitelistStatusData Update-PlatformDashboardWhitelistStatus<br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-WhitelistStatusDto] <PSCustomObject><br>
 
-Update Dashboard Whitelisting Status
+Update Dashboard Allowlisting Status
 
-Enable or disable dashboard IP whitelisting. Admin role required.
+Enable or disable dashboard IP allowlisting. Admin role required.
 
 ### Example
 ```powershell
@@ -526,7 +526,7 @@ $Configuration = Get-Configuration
 
 $WhitelistStatusDto = Initialize-WhitelistStatusDto -Enabled $true # WhitelistStatusDto | 
 
-# Update Dashboard Whitelisting Status
+# Update Dashboard Allowlisting Status
 try {
     $Result = Update-PlatformDashboardWhitelistStatus -WhitelistStatusDto $WhitelistStatusDto
 } catch {

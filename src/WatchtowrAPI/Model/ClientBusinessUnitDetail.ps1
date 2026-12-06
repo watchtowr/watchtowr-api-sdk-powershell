@@ -28,9 +28,9 @@ Parent business unit ID
 .PARAMETER UserIds
 Array of user IDs assigned to this business unit
 .PARAMETER CreatedAt
-Created At
+Created at
 .PARAMETER UpdatedAt
-Updated At
+Updated at
 .OUTPUTS
 
 ClientBusinessUnitDetail<PSCustomObject>

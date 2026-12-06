@@ -10,7 +10,7 @@ Describe -tag 'WatchtowrAPI' -name 'ClientCredentialsLog' {
     Context 'ClientCredentialsLog' {
         It 'Initialize-ClientCredentialsLog' {
             # a simple test to create an object
-            #$NewObject = Initialize-ClientCredentialsLog -Id "TEST_VALUE" -Technology "TEST_VALUE" -RawAsset "TEST_VALUE" -Status "TEST_VALUE" -AttemptedAt "TEST_VALUE" -Source "TEST_VALUE" -Credentials "TEST_VALUE" -AffectedAsset "TEST_VALUE" -FindingId "TEST_VALUE" -CreatedAt "TEST_VALUE" -SourceMetadata "TEST_VALUE"
+            #$NewObject = Initialize-ClientCredentialsLog -Id "TEST_VALUE" -Technology "TEST_VALUE" -RawAsset "TEST_VALUE" -Status "TEST_VALUE" -AttemptedAt "TEST_VALUE" -Source "TEST_VALUE" -Credentials "TEST_VALUE" -AffectedAsset "TEST_VALUE" -FindingId "TEST_VALUE" -StealerId "TEST_VALUE" -CreatedAt "TEST_VALUE" -SourceMetadata "TEST_VALUE"
             #$NewObject | Should -BeOfType ClientCredentialsLog
             #$NewObject.property | Should -Be 0
         }

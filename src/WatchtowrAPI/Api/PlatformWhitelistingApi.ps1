@@ -9,7 +9,7 @@
 <#
 .SYNOPSIS
 
-Add API Whitelisted IP
+Add API Allowlisted IP
 
 .DESCRIPTION
 
@@ -92,7 +92,7 @@ function New-PlatformApiWhitelistIp {
 <#
 .SYNOPSIS
 
-Add Dashboard Whitelisted IP
+Add Dashboard Allowlisted IP
 
 .DESCRIPTION
 
@@ -175,7 +175,7 @@ function New-PlatformDashboardWhitelistIp {
 <#
 .SYNOPSIS
 
-Remove API Whitelisted IP
+Remove API Allowlisted IP
 
 .DESCRIPTION
 
@@ -253,7 +253,7 @@ function Invoke-DeletePlatformApiWhitelistIp {
 <#
 .SYNOPSIS
 
-Remove Dashboard Whitelisted IP
+Remove Dashboard Allowlisted IP
 
 .DESCRIPTION
 
@@ -331,7 +331,7 @@ function Invoke-DeletePlatformDashboardWhitelistIp {
 <#
 .SYNOPSIS
 
-List API Whitelisted IPs
+List API Allowlisted IPs
 
 .DESCRIPTION
 
@@ -399,7 +399,7 @@ function Get-PlatformApiWhitelistIps {
 <#
 .SYNOPSIS
 
-Get API Whitelisting Status
+Get API Allowlisting Status
 
 .DESCRIPTION
 
@@ -467,7 +467,7 @@ function Get-PlatformApiWhitelistStatus {
 <#
 .SYNOPSIS
 
-List Dashboard Whitelisted IPs
+List Dashboard Allowlisted IPs
 
 .DESCRIPTION
 
@@ -535,7 +535,7 @@ function Get-PlatformDashboardWhitelistIps {
 <#
 .SYNOPSIS
 
-Get Dashboard Whitelisting Status
+Get Dashboard Allowlisting Status
 
 .DESCRIPTION
 
@@ -603,7 +603,7 @@ function Get-PlatformDashboardWhitelistStatus {
 <#
 .SYNOPSIS
 
-Update API Whitelisted IP
+Update API Allowlisted IP
 
 .DESCRIPTION
 
@@ -696,7 +696,7 @@ function Update-PlatformApiWhitelistIp {
 <#
 .SYNOPSIS
 
-Update API Whitelisting Status
+Update API Allowlisting Status
 
 .DESCRIPTION
 
@@ -779,7 +779,7 @@ function Update-PlatformApiWhitelistStatus {
 <#
 .SYNOPSIS
 
-Update Dashboard Whitelisted IP
+Update Dashboard Allowlisted IP
 
 .DESCRIPTION
 
@@ -872,7 +872,7 @@ function Update-PlatformDashboardWhitelistIp {
 <#
 .SYNOPSIS
 
-Update Dashboard Whitelisting Status
+Update Dashboard Allowlisting Status
 
 .DESCRIPTION
 

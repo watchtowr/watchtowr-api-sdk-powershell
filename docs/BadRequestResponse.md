@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 
 - Prepare the resource
 ```powershell
-$BadRequestResponse = Initialize-WatchtowrAPIBadRequestResponse  -Message CREATE_WHITELISTED_IP_ERROR: IP address has already been whitelisted
+$BadRequestResponse = Initialize-WatchtowrAPIBadRequestResponse  -Message CREATE_WHITELISTED_IP_ERROR: IP address has already been whitelisted.
 ```
 
 - Convert the resource to JSON

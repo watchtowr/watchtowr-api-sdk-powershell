@@ -13,14 +13,15 @@ Name | Type | Description | Notes
 **IssuerCountry** | **String** | Issuer Country | 
 **Fingerprint** | **String** | Fingerprint | 
 **SerialNumber** | **String** | Certificate serial number | 
-**PublicKeyInfoAlg** | **String** | PublicKeyInfoAlg | 
-**PublicKeyInfoSize** | **Int32** | PublicKeyInfoSize | 
+**PublicKeyInfoAlg** | **String** | Algorithm of the certificate public key. | 
+**PublicKeyInfoSize** | **Int32** | Size of the certificate public key, in bits. | 
+**SignatureAlgorithm** | **String** | Algorithm the issuer signed the certificate with | 
 **Status** | **String** |  | 
 **IssuedByStatus** | **String** | Trust provenance of the certificate issuer as classified upstream | 
 **CreatedAt** | **System.DateTime** | Discovery date | [optional] 
 **UpdatedAt** | **System.DateTime** | Last update timestamp | [optional] 
 **NotBefore** | **System.DateTime** | Certificate validity start | 
-**NotAfter** | **System.DateTime** | Certificate expiry | 
+**NotAfter** | **System.DateTime** | Certificate expiration date | 
 **LastSeenAt** | **System.DateTime** | Last time the certificate was observed on the linked port | 
 
 ## Examples
@@ -39,6 +40,7 @@ $ServiceInformationCertificate = Initialize-WatchtowrAPIServiceInformationCertif
  -SerialNumber 03:e5:6f:... `
  -PublicKeyInfoAlg example `
  -PublicKeyInfoSize 2048 `
+ -SignatureAlgorithm sha256WithRSAEncryption `
  -Status Expired `
  -IssuedByStatus self_signed `
  -CreatedAt 2022-02-22T22:00Z `

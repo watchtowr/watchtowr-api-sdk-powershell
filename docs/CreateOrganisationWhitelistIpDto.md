@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ip** | **String** | IP address or CIDR range to whitelist | 
+**Ip** | **String** | IP address or CIDR range to allowlist | 
 **Description** | **String** | Description of the IP address | [optional] 
 
 ## Examples

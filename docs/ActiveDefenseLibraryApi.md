@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 Get Active Defense Rule Details
 
-Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+Get the details of a specific Active Defense Library rule by rule ID. The `findingsCount` and `affectedKbEntryIds` are scoped to the requesting user's business units and the organization's finding impact threshold.
 
 ### Example
 ```powershell
@@ -119,7 +119,7 @@ Name | Type | Description  | Notes
 
 List Active Defense Rules
 
-List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user’s business units and the organization’s finding impact threshold.
+List Active Defense Library rules. Rule visibility, ordering and any affected-vulnerability prioritization are scoped to the requesting user's business units and the organization's finding impact threshold.
 
 ### Example
 ```powershell

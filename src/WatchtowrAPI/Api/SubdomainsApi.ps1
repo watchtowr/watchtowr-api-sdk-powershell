@@ -1306,7 +1306,7 @@ The asset ID of the subdomain to unassign.
 List of comma-separated business unit IDs to unassign from the asset.
 
 .PARAMETER CascadeSubdomain
-Cascade business units to domain's subdomains
+Cascade business units to the domain's subdomains.
 
 .PARAMETER CascadeIp
 Cascade business units to the domain's IP addresses

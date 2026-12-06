@@ -18,7 +18,7 @@ No description available.
 .PARAMETER VarData
 JSON array listing seed data assets to submit for review.
 .PARAMETER BusinessUnits
-List of business units to allocate new assets to. -1 indicates UNASSIGNED business unit
+List of business units to allocate new assets to. -1 indicates the unassigned business unit.
 .OUTPUTS
 
 CreateClientSeedDataRequestBody<PSCustomObject>

@@ -36,9 +36,11 @@ Fingerprint
 .PARAMETER SerialNumber
 Certificate serial number
 .PARAMETER PublicKeyInfoAlg
-PublicKeyInfoAlg
+Algorithm of the certificate public key.
 .PARAMETER PublicKeyInfoSize
-PublicKeyInfoSize
+Size of the certificate public key, in bits.
+.PARAMETER SignatureAlgorithm
+Algorithm the issuer signed the certificate with
 .PARAMETER Status
 No description available.
 .PARAMETER IssuedByStatus
@@ -50,7 +52,7 @@ Last update timestamp
 .PARAMETER NotBefore
 Certificate validity start
 .PARAMETER NotAfter
-Certificate expiry
+Certificate expiration date
 .PARAMETER LastSeenAt
 Last time the certificate was observed on the linked port
 .OUTPUTS
@@ -98,26 +100,29 @@ function Initialize-ServiceInformationCertificate {
         [Int32]
         ${PublicKeyInfoSize},
         [Parameter(Position = 12, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${SignatureAlgorithm},
+        [Parameter(Position = 13, ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("Expired", "Expiring Within 30 Days", "Valid")]
         [String]
         ${Status},
-        [Parameter(Position = 13, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 14, ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("self_signed", "untrusted", "trusted_ca")]
         [String]
         ${IssuedByStatus},
-        [Parameter(Position = 14, ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[System.DateTime]]
-        ${CreatedAt},
         [Parameter(Position = 15, ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
-        ${UpdatedAt},
+        ${CreatedAt},
         [Parameter(Position = 16, ValueFromPipelineByPropertyName = $true)]
-        [System.DateTime]
-        ${NotBefore},
+        [System.Nullable[System.DateTime]]
+        ${UpdatedAt},
         [Parameter(Position = 17, ValueFromPipelineByPropertyName = $true)]
         [System.DateTime]
-        ${NotAfter},
+        ${NotBefore},
         [Parameter(Position = 18, ValueFromPipelineByPropertyName = $true)]
+        [System.DateTime]
+        ${NotAfter},
+        [Parameter(Position = 19, ValueFromPipelineByPropertyName = $true)]
         [System.DateTime]
         ${LastSeenAt}
     )
@@ -176,6 +181,7 @@ function Initialize-ServiceInformationCertificate {
             "serialNumber" = ${SerialNumber}
             "publicKeyInfoAlg" = ${PublicKeyInfoAlg}
             "publicKeyInfoSize" = ${PublicKeyInfoSize}
+            "signatureAlgorithm" = ${SignatureAlgorithm}
             "status" = ${Status}
             "issuedByStatus" = ${IssuedByStatus}
             "createdAt" = ${CreatedAt}
@@ -220,7 +226,7 @@ function ConvertFrom-JsonToServiceInformationCertificate {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ServiceInformationCertificate
-        $AllProperties = ("id", "subjectCommonName", "subjectOrganisation", "subjectAltNames", "subjectCountry", "issuerCommonName", "issuerOrganisation", "issuerCountry", "fingerprint", "serialNumber", "publicKeyInfoAlg", "publicKeyInfoSize", "status", "issuedByStatus", "createdAt", "updatedAt", "notBefore", "notAfter", "lastSeenAt")
+        $AllProperties = ("id", "subjectCommonName", "subjectOrganisation", "subjectAltNames", "subjectCountry", "issuerCommonName", "issuerOrganisation", "issuerCountry", "fingerprint", "serialNumber", "publicKeyInfoAlg", "publicKeyInfoSize", "signatureAlgorithm", "status", "issuedByStatus", "createdAt", "updatedAt", "notBefore", "notAfter", "lastSeenAt")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -303,6 +309,12 @@ function ConvertFrom-JsonToServiceInformationCertificate {
             $PublicKeyInfoSize = $JsonParameters.PSobject.Properties["publicKeyInfoSize"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "signatureAlgorithm"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'signatureAlgorithm' missing."
+        } else {
+            $SignatureAlgorithm = $JsonParameters.PSobject.Properties["signatureAlgorithm"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "status"))) {
             throw "Error! JSON cannot be serialized due to the required property 'status' missing."
         } else {
@@ -358,6 +370,7 @@ function ConvertFrom-JsonToServiceInformationCertificate {
             "serialNumber" = ${SerialNumber}
             "publicKeyInfoAlg" = ${PublicKeyInfoAlg}
             "publicKeyInfoSize" = ${PublicKeyInfoSize}
+            "signatureAlgorithm" = ${SignatureAlgorithm}
             "status" = ${Status}
             "issuedByStatus" = ${IssuedByStatus}
             "createdAt" = ${CreatedAt}

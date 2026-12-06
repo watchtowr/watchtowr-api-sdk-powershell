@@ -34,7 +34,7 @@ Method | HTTP request | Description
 
 Assign IP to Business Units
 
-Assign a specific IP asset to a list of Business Units
+Assign a specific IP asset to a list of business units.
 
 ### Example
 ```powershell
@@ -230,7 +230,7 @@ Name | Type | Description  | Notes
 
 Delete Custom Property
 
-Delete a Custom Property for a specific IP Address asset
+Delete a Custom Property for a specific IP Address asset.
 
 ### Example
 ```powershell
@@ -592,7 +592,7 @@ $Id = 789 # Int64 | The asset ID of the IP address to list associated ports of.
 $Page = 1 # Decimal | The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. (optional)
 $PageSize = 10 # Decimal | The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100. (optional)
 $IncludeClosedPort = $true # Boolean | Include listings with closed ports. (optional)
-$IncludeNoService = $true # Boolean | Include listings without a service (optional)
+$IncludeNoService = $true # Boolean | Include listings without a service. (optional)
 $CreatedFrom = (Get-Date) # System.DateTime | Filter ports created after a given date and time. (optional)
 $CreatedTo = (Get-Date) # System.DateTime | Filter ports created before a given date and time. (optional)
 
@@ -613,7 +613,7 @@ Name | Type | Description  | Notes
  **Page** | **Decimal**| The page number for paginated results. If the page field is not provided in the request, it defaults to 1, which corresponds to the first page of results. | [optional] 
  **PageSize** | **Decimal**| The number of items to be included on each page of paginated results. If the pageSize field is not specified, it defaults to 10. The minimum for pageSize is 1 and the maximum is 100. | [optional] 
  **IncludeClosedPort** | **Boolean**| Include listings with closed ports. | [optional] 
- **IncludeNoService** | **Boolean**| Include listings without a service | [optional] 
+ **IncludeNoService** | **Boolean**| Include listings without a service. | [optional] 
  **CreatedFrom** | **System.DateTime**| Filter ports created after a given date and time. | [optional] 
  **CreatedTo** | **System.DateTime**| Filter ports created before a given date and time. | [optional] 
 
@@ -826,7 +826,7 @@ Name | Type | Description  | Notes
 
 Unassign IP from Business Units
 
-Unassign a specific IP asset from a list of Business Units
+Unassign a specific IP asset from a list of business units.
 
 ### Example
 ```powershell
@@ -1026,7 +1026,7 @@ Name | Type | Description  | Notes
 
 Update Custom Property
 
-Update a Custom Property for a specific IP Address asset
+Update a Custom Property for a specific IP Address asset.
 
 ### Example
 ```powershell

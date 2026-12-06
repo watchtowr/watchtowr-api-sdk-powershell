@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **Id** | **Int64** | IP address ID | 
 **Ip** | **String** | IP address or CIDR range | 
 **Description** | **String** | Description of the IP address | [optional] 
-**EnabledFor** | **String** | Whitelisting scope this IP applies to | 
+**EnabledFor** | **String** | Allowlisting scope this IP applies to | 
 **CreatedAt** | **System.DateTime** | Creation timestamp | 
 **UpdatedAt** | **System.DateTime** | Last update timestamp | 
 

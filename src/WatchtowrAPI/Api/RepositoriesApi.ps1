@@ -295,7 +295,7 @@ Delete Custom Property
 No description available.
 
 .PARAMETER Id
-The asset ID of a Repository asset with a custom property to delete. 
+The asset ID of a Repository asset with a custom property to delete.
 
 .PARAMETER CustomPropertyId
 The ID of the custom property to delete.

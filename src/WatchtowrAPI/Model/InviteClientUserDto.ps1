@@ -20,7 +20,7 @@ Email address of the user to invite
 .PARAMETER RoleType
 Role type for the user
 .PARAMETER BusinessUnitIds
-Business Unit IDs to assign (required for BU_USER roles)
+Business unit IDs to assign. Required when `roleType` is `BU_USER` or `BU_USER_READ_ONLY`.
 .OUTPUTS
 
 InviteClientUserDto<PSCustomObject>

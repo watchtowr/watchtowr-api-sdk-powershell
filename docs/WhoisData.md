@@ -5,8 +5,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **Int64** | ID | 
 **VarData** | [**WhoisDataObject**](WhoisDataObject.md) |  | 
-**Raw** | **String** | Raw | 
-**Normalized** | [**NormalizedWhoisDomain**](NormalizedWhoisDomain.md) | Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your tenant. Null when the record is not structured yet. WHOIS has no standard format: &#x60;raw&#x60; stays the reference. | [optional] 
+**Raw** | **String** | The raw WHOIS record. | 
+**Normalized** | [**NormalizedWhoisDomain**](NormalizedWhoisDomain.md) | Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your organization. Null when the record is not structured yet. WHOIS has no standard format: &#x60;raw&#x60; stays the reference. | [optional] 
 
 ## Examples
 

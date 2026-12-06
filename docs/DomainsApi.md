@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 Assign Domain to Business Units
 
-Assign a specific Domain asset to a list of Business Units
+Assign a specific domain asset to a list of business units.
 
 ### Example
 ```powershell
@@ -707,7 +707,7 @@ Name | Type | Description  | Notes
 
 Unassign Domain from Business Units
 
-Unassign a specific Domain asset from a list of Business Units
+Unassign a specific domain asset from a list of business units.
 
 ### Example
 ```powershell
@@ -716,7 +716,7 @@ $Configuration = Get-Configuration
 
 $Id = 789 # Int64 | The Domain asset's ID.
 $BusinessUnitIds = "MyBusinessUnitIds" # String[] | List of comma-separated business unit IDs to unassign from the asset.
-$CascadeSubdomain = "MyCascadeSubdomain" # String | Cascade business units to domain's subdomains
+$CascadeSubdomain = "MyCascadeSubdomain" # String | Cascade business units to the domain's subdomains.
 $CascadeIp = "MyCascadeIp" # String | Cascade business units to the domain's IP addresses
 
 # Unassign Domain from Business Units
@@ -734,7 +734,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **Id** | **Int64**| The Domain asset&#39;s ID. | 
  **BusinessUnitIds** | [**String[]**](String.md)| List of comma-separated business unit IDs to unassign from the asset. | 
- **CascadeSubdomain** | **String**| Cascade business units to domain&#39;s subdomains | 
+ **CascadeSubdomain** | **String**| Cascade business units to the domain&#39;s subdomains. | 
  **CascadeIp** | **String**| Cascade business units to the domain&#39;s IP addresses | 
 
 ### Return type

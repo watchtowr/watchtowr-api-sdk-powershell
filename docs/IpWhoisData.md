@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **Id** | **Int64** | The unique identifier for the WHOIS record. | 
 **VarData** | [**IpWhoisDataObject**](IpWhoisDataObject.md) |  | 
 **Raw** | **String** | The full WHOIS text of the record. | 
-**Normalized** | [**NormalizedWhoisIp**](NormalizedWhoisIp.md) | Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your tenant. Null when the record is not structured yet. WHOIS has no standard format: &#x60;raw&#x60; stays the reference. | [optional] 
+**Normalized** | [**NormalizedWhoisIp**](NormalizedWhoisIp.md) | Structured, best-effort reading of the WHOIS record (schema version 1). Returned only when it is enabled for your organization. Null when the record is not structured yet. WHOIS has no standard format: &#x60;raw&#x60; stays the reference. | [optional] 
 
 ## Examples
 

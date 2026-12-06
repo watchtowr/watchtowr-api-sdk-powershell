@@ -550,7 +550,7 @@ $UpdatedFrom = (Get-Date) # System.DateTime | Filter findings updated after a gi
 $UpdatedTo = (Get-Date) # System.DateTime | Filter findings updated before a given date and time. (optional)
 $Statuses = "confirmed,remediated,risk-accepted,closed,asset-no-longer-tracked" # String | Filter findings by a list of comma-separated statuses they're tagged with. Defaults to `confirmed`, or to every status except `unconfirmed` when `cve` is set. (optional)
 $BusinessUnitIds = "1,2,3" # String | Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer. (optional)
-$FindingImpactThreshold = "All" # String | Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices. (optional)
+$FindingImpactThreshold = "All" # String | Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices. (optional)
 $FindingTitle = "Valid%20Credentials%20Discovered" # String | Search findings by title contents. (optional)
 $Severities = "critical" # String | Filter findings by a list of comma-separated severities they're tagged with. (optional)
 $AssetTitle = "www.watchTowr.com" # String | Search findings by affected asset. (optional)
@@ -589,7 +589,7 @@ Name | Type | Description  | Notes
  **UpdatedTo** | **System.DateTime**| Filter findings updated before a given date and time. | [optional] 
  **Statuses** | **String**| Filter findings by a list of comma-separated statuses they&#39;re tagged with. Defaults to &#x60;confirmed&#x60;, or to every status except &#x60;unconfirmed&#x60; when &#x60;cve&#x60; is set. | [optional] 
  **BusinessUnitIds** | **String**| Filter findings by a list of comma-separated business unit IDs that they&#39;re related to. Each ID must be a positive integer. | [optional] 
- **FindingImpactThreshold** | **String**| Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization&#39;s security posture. * All - All Findings, a broader range of findings that may not directly impact your organization&#39;s security posture, but may represent deviations from best practices. | [optional] 
+ **FindingImpactThreshold** | **String**| Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization&#39;s security posture. * All — All Findings, a broader range of findings that may not directly impact your organization&#39;s security posture, but may represent deviations from best practices. | [optional] 
  **FindingTitle** | **String**| Search findings by title contents. | [optional] 
  **Severities** | **String**| Filter findings by a list of comma-separated severities they&#39;re tagged with. | [optional] 
  **AssetTitle** | **String**| Search findings by affected asset. | [optional] 
@@ -680,7 +680,7 @@ Name | Type | Description  | Notes
 
 Update Custom Property
 
-Update a Custom Property for a specific Finding
+Update a Custom Property for a specific Finding.
 
 ### Example
 ```powershell

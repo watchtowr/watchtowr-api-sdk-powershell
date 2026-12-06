@@ -29,7 +29,7 @@ Method | HTTP request | Description
 
 Assign Repository to Business Units
 
-Assign a specific Repository asset to a list of Business Units
+Assign a specific repository asset to a list of business units.
 
 ### Example
 ```powershell
@@ -183,7 +183,7 @@ Delete a Custom Property for a specific Repository asset.
 # general setting of the PowerShell module, e.g. base URL, authentication, etc
 $Configuration = Get-Configuration
 
-$Id = 789 # Int64 | The asset ID of a Repository asset with a custom property to delete. 
+$Id = 789 # Int64 | The asset ID of a Repository asset with a custom property to delete.
 $CustomPropertyId = 789 # Int64 | The ID of the custom property to delete.
 
 # Delete Custom Property
@@ -199,7 +199,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **Id** | **Int64**| The asset ID of a Repository asset with a custom property to delete.  | 
+ **Id** | **Int64**| The asset ID of a Repository asset with a custom property to delete. | 
  **CustomPropertyId** | **Int64**| The ID of the custom property to delete. | 
 
 ### Return type
@@ -601,7 +601,7 @@ Name | Type | Description  | Notes
 
 Unassign Repository from Business Units
 
-Unassign a specific Repository asset from a list of Business Units
+Unassign a specific repository asset from a list of business units.
 
 ### Example
 ```powershell

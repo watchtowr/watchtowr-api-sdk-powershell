@@ -128,8 +128,11 @@ Class | Method | HTTP request | Description
 *CloudStorageApi* | [**Update-AssetCloudStorageNote**](docs/CloudStorageApi.md#Update-AssetCloudStorageNote) | **PUT** /api/client/assets/cloudStorage/show/{id}/note/{noteId} | Update Note
 *CloudStorageApi* | [**Update-AssetCloudStorageStatus**](docs/CloudStorageApi.md#Update-AssetCloudStorageStatus) | **PUT** /api/client/assets/cloudStorage/update-status/{id} | Update Status
 *CloudStorageApi* | [**Update-CustomPropertyCloudStorage**](docs/CloudStorageApi.md#Update-CustomPropertyCloudStorage) | **PUT** /api/client/assets/cloudStorage/show/{id}/custom-property/{customPropertyId} | Update Custom Property
+*CompromisedEndpointsApi* | [**Get-CompromisedEndpointDetails**](docs/CompromisedEndpointsApi.md#Get-CompromisedEndpointDetails) | **GET** /api/client/compromised-endpoints/show/{id} | Get Compromised Endpoint Details
+*CompromisedEndpointsApi* | [**Get-CompromisedEndpointsSummary**](docs/CompromisedEndpointsApi.md#Get-CompromisedEndpointsSummary) | **GET** /api/client/compromised-endpoints/summary | Get Compromised Endpoints Summary
 *CompromisedEndpointsApi* | [**Get-ListCompromisedEndpointHarvestedCredentials**](docs/CompromisedEndpointsApi.md#Get-ListCompromisedEndpointHarvestedCredentials) | **GET** /api/client/compromised-endpoints/show/{id}/harvested-credentials | List Harvested Credentials
 *CompromisedEndpointsApi* | [**Get-ListCompromisedEndpoints**](docs/CompromisedEndpointsApi.md#Get-ListCompromisedEndpoints) | **GET** /api/client/compromised-endpoints/list | List Compromised Endpoints
+*CompromisedEndpointsApi* | [**Update-CompromisedEndpointStatus**](docs/CompromisedEndpointsApi.md#Update-CompromisedEndpointStatus) | **PUT** /api/client/compromised-endpoints/update-status/{id} | Update Compromised Endpoint Status
 *ContainersApi* | [**Set-ContainerToBusinessUnits**](docs/ContainersApi.md#Set-ContainerToBusinessUnits) | **POST** /api/client/assets/container/show/{id}/business-units | Assign Container to Business Units
 *ContainersApi* | [**New-CustomPropertyContainer**](docs/ContainersApi.md#New-CustomPropertyContainer) | **POST** /api/client/assets/container/show/{id}/custom-property | Create Custom Property
 *ContainersApi* | [**New-NoteContainer**](docs/ContainersApi.md#New-NoteContainer) | **POST** /api/client/assets/container/show/{id}/note | Create Note
@@ -146,6 +149,9 @@ Class | Method | HTTP request | Description
 *ContainersApi* | [**Update-CustomPropertyContainer**](docs/ContainersApi.md#Update-CustomPropertyContainer) | **PUT** /api/client/assets/container/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 *ContainersApi* | [**Update-NoteContainer**](docs/ContainersApi.md#Update-NoteContainer) | **PUT** /api/client/assets/container/show/{id}/note/{noteId} | Update Note
 *CredentialAttemptLogsApi* | [**Get-ListCredentialAttemptLogs**](docs/CredentialAttemptLogsApi.md#Get-ListCredentialAttemptLogs) | **GET** /api/client/credential-attempt-logs/list | List Credential Attempt Logs
+*CryptographyApi* | [**Get-CryptographySummary**](docs/CryptographyApi.md#Get-CryptographySummary) | **GET** /api/client/cryptography/summary | Get Cryptography Summary
+*CryptographyApi* | [**Get-ListCryptographyAlgorithms**](docs/CryptographyApi.md#Get-ListCryptographyAlgorithms) | **GET** /api/client/cryptography/algorithms | List Cryptographic Algorithms
+*CryptographyApi* | [**Get-ListCryptographyServices**](docs/CryptographyApi.md#Get-ListCryptographyServices) | **GET** /api/client/cryptography/services | List TLS Services
 *DNSRecordAnalysisApi* | [**Get-ListDnsRecords**](docs/DNSRecordAnalysisApi.md#Get-ListDnsRecords) | **GET** /api/client/dns-records/list | List DNS Records
 *DomainsApi* | [**Set-DomainToBusinessUnits**](docs/DomainsApi.md#Set-DomainToBusinessUnits) | **POST** /api/client/assets/domain/show/{id}/business-units | Assign Domain to Business Units
 *DomainsApi* | [**New-AssetDomainNote**](docs/DomainsApi.md#New-AssetDomainNote) | **POST** /api/client/assets/domain/show/{id}/note | Create Note
@@ -223,7 +229,7 @@ Class | Method | HTTP request | Description
 *IPRangesApi* | [**Update-NoteIpRange**](docs/IPRangesApi.md#Update-NoteIpRange) | **PUT** /api/client/assets/ipRange/show/{id}/note/{noteId} | Update Note
 *KillSwitchApi* | [**Get-KillSwitchStatus**](docs/KillSwitchApi.md#Get-KillSwitchStatus) | **GET** /api/client/kill-switch | Get Kill Switch Status
 *KillSwitchApi* | [**Update-KillSwitch**](docs/KillSwitchApi.md#Update-KillSwitch) | **PUT** /api/client/kill-switch | Update Kill Switch
-*MobileApplicationsApi* | [**Set-MobileAppToBusinessUnits**](docs/MobileApplicationsApi.md#Set-MobileAppToBusinessUnits) | **POST** /api/client/assets/mobileApp/show/{id}/business-units | Assign Mobile App to Business Units
+*MobileApplicationsApi* | [**Set-MobileAppToBusinessUnits**](docs/MobileApplicationsApi.md#Set-MobileAppToBusinessUnits) | **POST** /api/client/assets/mobileApp/show/{id}/business-units | Assign Mobile Application to Business Units
 *MobileApplicationsApi* | [**New-CustomPropertyMobileApp**](docs/MobileApplicationsApi.md#New-CustomPropertyMobileApp) | **POST** /api/client/assets/mobileApp/show/{id}/custom-property | Create Custom Property
 *MobileApplicationsApi* | [**New-NoteMobileApp**](docs/MobileApplicationsApi.md#New-NoteMobileApp) | **POST** /api/client/assets/mobileApp/show/{id}/note | Create Note
 *MobileApplicationsApi* | [**Invoke-DeleteCustomPropertyMobileApp**](docs/MobileApplicationsApi.md#Invoke-DeleteCustomPropertyMobileApp) | **DELETE** /api/client/assets/mobileApp/show/{id}/custom-property/{customPropertyId} | Delete Custom Property
@@ -234,7 +240,7 @@ Class | Method | HTTP request | Description
 *MobileApplicationsApi* | [**Get-CustomPropertiesMobileApp**](docs/MobileApplicationsApi.md#Get-CustomPropertiesMobileApp) | **GET** /api/client/assets/mobileApp/show/{id}/custom-properties | List Custom Properties
 *MobileApplicationsApi* | [**Get-ListAssetMobileApps**](docs/MobileApplicationsApi.md#Get-ListAssetMobileApps) | **GET** /api/client/assets/mobileApp/list | List Mobile Applications
 *MobileApplicationsApi* | [**Set-CriticalityMobileApp**](docs/MobileApplicationsApi.md#Set-CriticalityMobileApp) | **PUT** /api/client/assets/mobileApp/show/{id}/criticality | Set Criticality
-*MobileApplicationsApi* | [**Invoke-UnassignMobileAppFromBusinessUnits**](docs/MobileApplicationsApi.md#Invoke-UnassignMobileAppFromBusinessUnits) | **DELETE** /api/client/assets/mobileApp/show/{id}/business-units | Unassign Mobile App from Business Units
+*MobileApplicationsApi* | [**Invoke-UnassignMobileAppFromBusinessUnits**](docs/MobileApplicationsApi.md#Invoke-UnassignMobileAppFromBusinessUnits) | **DELETE** /api/client/assets/mobileApp/show/{id}/business-units | Unassign Mobile Application from Business Units
 *MobileApplicationsApi* | [**Update-AssetMobileAppStatus**](docs/MobileApplicationsApi.md#Update-AssetMobileAppStatus) | **PUT** /api/client/assets/mobileApp/update-status/{id} | Update Status
 *MobileApplicationsApi* | [**Update-CustomPropertyMobileApp**](docs/MobileApplicationsApi.md#Update-CustomPropertyMobileApp) | **PUT** /api/client/assets/mobileApp/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 *MobileApplicationsApi* | [**Update-NoteMobileApp**](docs/MobileApplicationsApi.md#Update-NoteMobileApp) | **PUT** /api/client/assets/mobileApp/show/{id}/note/{noteId} | Update Note
@@ -254,18 +260,18 @@ Class | Method | HTTP request | Description
 *PackageManagersApi* | [**Update-AssetPackageManagerStatus**](docs/PackageManagersApi.md#Update-AssetPackageManagerStatus) | **PUT** /api/client/assets/packageManager/update-status/{id} | Update Status
 *PackageManagersApi* | [**Update-CustomPropertyPackageManager**](docs/PackageManagersApi.md#Update-CustomPropertyPackageManager) | **PUT** /api/client/assets/packageManager/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 *PendingDomainsApi* | [**Get-ListPendingDomains**](docs/PendingDomainsApi.md#Get-ListPendingDomains) | **GET** /api/client/pending-domains/list | List Pending Domains
-*PlatformWhitelistingApi* | [**New-PlatformApiWhitelistIp**](docs/PlatformWhitelistingApi.md#New-PlatformApiWhitelistIp) | **POST** /api/client/platform/whitelisting/api | Add API Whitelisted IP
-*PlatformWhitelistingApi* | [**New-PlatformDashboardWhitelistIp**](docs/PlatformWhitelistingApi.md#New-PlatformDashboardWhitelistIp) | **POST** /api/client/platform/whitelisting/dashboard | Add Dashboard Whitelisted IP
-*PlatformWhitelistingApi* | [**Invoke-DeletePlatformApiWhitelistIp**](docs/PlatformWhitelistingApi.md#Invoke-DeletePlatformApiWhitelistIp) | **DELETE** /api/client/platform/whitelisting/api/{id} | Remove API Whitelisted IP
-*PlatformWhitelistingApi* | [**Invoke-DeletePlatformDashboardWhitelistIp**](docs/PlatformWhitelistingApi.md#Invoke-DeletePlatformDashboardWhitelistIp) | **DELETE** /api/client/platform/whitelisting/dashboard/{id} | Remove Dashboard Whitelisted IP
-*PlatformWhitelistingApi* | [**Get-PlatformApiWhitelistIps**](docs/PlatformWhitelistingApi.md#Get-PlatformApiWhitelistIps) | **GET** /api/client/platform/whitelisting/api | List API Whitelisted IPs
-*PlatformWhitelistingApi* | [**Get-PlatformApiWhitelistStatus**](docs/PlatformWhitelistingApi.md#Get-PlatformApiWhitelistStatus) | **GET** /api/client/platform/whitelisting/api/status | Get API Whitelisting Status
-*PlatformWhitelistingApi* | [**Get-PlatformDashboardWhitelistIps**](docs/PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistIps) | **GET** /api/client/platform/whitelisting/dashboard | List Dashboard Whitelisted IPs
-*PlatformWhitelistingApi* | [**Get-PlatformDashboardWhitelistStatus**](docs/PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistStatus) | **GET** /api/client/platform/whitelisting/dashboard/status | Get Dashboard Whitelisting Status
-*PlatformWhitelistingApi* | [**Update-PlatformApiWhitelistIp**](docs/PlatformWhitelistingApi.md#Update-PlatformApiWhitelistIp) | **PUT** /api/client/platform/whitelisting/api/{id} | Update API Whitelisted IP
-*PlatformWhitelistingApi* | [**Update-PlatformApiWhitelistStatus**](docs/PlatformWhitelistingApi.md#Update-PlatformApiWhitelistStatus) | **PUT** /api/client/platform/whitelisting/api/status | Update API Whitelisting Status
-*PlatformWhitelistingApi* | [**Update-PlatformDashboardWhitelistIp**](docs/PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistIp) | **PUT** /api/client/platform/whitelisting/dashboard/{id} | Update Dashboard Whitelisted IP
-*PlatformWhitelistingApi* | [**Update-PlatformDashboardWhitelistStatus**](docs/PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistStatus) | **PUT** /api/client/platform/whitelisting/dashboard/status | Update Dashboard Whitelisting Status
+*PlatformWhitelistingApi* | [**New-PlatformApiWhitelistIp**](docs/PlatformWhitelistingApi.md#New-PlatformApiWhitelistIp) | **POST** /api/client/platform/whitelisting/api | Add API Allowlisted IP
+*PlatformWhitelistingApi* | [**New-PlatformDashboardWhitelistIp**](docs/PlatformWhitelistingApi.md#New-PlatformDashboardWhitelistIp) | **POST** /api/client/platform/whitelisting/dashboard | Add Dashboard Allowlisted IP
+*PlatformWhitelistingApi* | [**Invoke-DeletePlatformApiWhitelistIp**](docs/PlatformWhitelistingApi.md#Invoke-DeletePlatformApiWhitelistIp) | **DELETE** /api/client/platform/whitelisting/api/{id} | Remove API Allowlisted IP
+*PlatformWhitelistingApi* | [**Invoke-DeletePlatformDashboardWhitelistIp**](docs/PlatformWhitelistingApi.md#Invoke-DeletePlatformDashboardWhitelistIp) | **DELETE** /api/client/platform/whitelisting/dashboard/{id} | Remove Dashboard Allowlisted IP
+*PlatformWhitelistingApi* | [**Get-PlatformApiWhitelistIps**](docs/PlatformWhitelistingApi.md#Get-PlatformApiWhitelistIps) | **GET** /api/client/platform/whitelisting/api | List API Allowlisted IPs
+*PlatformWhitelistingApi* | [**Get-PlatformApiWhitelistStatus**](docs/PlatformWhitelistingApi.md#Get-PlatformApiWhitelistStatus) | **GET** /api/client/platform/whitelisting/api/status | Get API Allowlisting Status
+*PlatformWhitelistingApi* | [**Get-PlatformDashboardWhitelistIps**](docs/PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistIps) | **GET** /api/client/platform/whitelisting/dashboard | List Dashboard Allowlisted IPs
+*PlatformWhitelistingApi* | [**Get-PlatformDashboardWhitelistStatus**](docs/PlatformWhitelistingApi.md#Get-PlatformDashboardWhitelistStatus) | **GET** /api/client/platform/whitelisting/dashboard/status | Get Dashboard Allowlisting Status
+*PlatformWhitelistingApi* | [**Update-PlatformApiWhitelistIp**](docs/PlatformWhitelistingApi.md#Update-PlatformApiWhitelistIp) | **PUT** /api/client/platform/whitelisting/api/{id} | Update API Allowlisted IP
+*PlatformWhitelistingApi* | [**Update-PlatformApiWhitelistStatus**](docs/PlatformWhitelistingApi.md#Update-PlatformApiWhitelistStatus) | **PUT** /api/client/platform/whitelisting/api/status | Update API Allowlisting Status
+*PlatformWhitelistingApi* | [**Update-PlatformDashboardWhitelistIp**](docs/PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistIp) | **PUT** /api/client/platform/whitelisting/dashboard/{id} | Update Dashboard Allowlisted IP
+*PlatformWhitelistingApi* | [**Update-PlatformDashboardWhitelistStatus**](docs/PlatformWhitelistingApi.md#Update-PlatformDashboardWhitelistStatus) | **PUT** /api/client/platform/whitelisting/dashboard/status | Update Dashboard Allowlisting Status
 *PointsOfInterestApi* | [**Convert-PoiToFinding**](docs/PointsOfInterestApi.md#Convert-PoiToFinding) | **POST** /api/client/points-of-interest/{id}/convert-to-finding | Convert Point of Interest to Finding
 *PointsOfInterestApi* | [**Get-ListPointsOfInterest**](docs/PointsOfInterestApi.md#Get-ListPointsOfInterest) | **GET** /api/client/points-of-interest/list | List Points of Interest
 *PortsApi* | [**Get-AssetPortDetails**](docs/PortsApi.md#Get-AssetPortDetails) | **GET** /api/client/assets/ip/port/show/{id} | Get Port
@@ -382,7 +388,12 @@ Class | Method | HTTP request | Description
  - [WatchtowrAPI\Model.ClientCloudStorage](docs/ClientCloudStorage.md)
  - [WatchtowrAPI\Model.ClientCloudStorageData](docs/ClientCloudStorageData.md)
  - [WatchtowrAPI\Model.ClientCompromisedEndpoint](docs/ClientCompromisedEndpoint.md)
+ - [WatchtowrAPI\Model.ClientCompromisedEndpointBreakdownItem](docs/ClientCompromisedEndpointBreakdownItem.md)
+ - [WatchtowrAPI\Model.ClientCompromisedEndpointDetails](docs/ClientCompromisedEndpointDetails.md)
+ - [WatchtowrAPI\Model.ClientCompromisedEndpointDetailsData](docs/ClientCompromisedEndpointDetailsData.md)
  - [WatchtowrAPI\Model.ClientCompromisedEndpointHarvestedCredential](docs/ClientCompromisedEndpointHarvestedCredential.md)
+ - [WatchtowrAPI\Model.ClientCompromisedEndpointSummary](docs/ClientCompromisedEndpointSummary.md)
+ - [WatchtowrAPI\Model.ClientCompromisedEndpointSummaryData](docs/ClientCompromisedEndpointSummaryData.md)
  - [WatchtowrAPI\Model.ClientContainer](docs/ClientContainer.md)
  - [WatchtowrAPI\Model.ClientContainerData](docs/ClientContainerData.md)
  - [WatchtowrAPI\Model.ClientCredentialsLog](docs/ClientCredentialsLog.md)
@@ -461,6 +472,17 @@ Class | Method | HTTP request | Description
  - [WatchtowrAPI\Model.CreateClientNoteDto](docs/CreateClientNoteDto.md)
  - [WatchtowrAPI\Model.CreateClientSeedDataRequestBody](docs/CreateClientSeedDataRequestBody.md)
  - [WatchtowrAPI\Model.CreateOrganisationWhitelistIpDto](docs/CreateOrganisationWhitelistIpDto.md)
+ - [WatchtowrAPI\Model.CryptographyAlgorithm](docs/CryptographyAlgorithm.md)
+ - [WatchtowrAPI\Model.CryptographyPolicy](docs/CryptographyPolicy.md)
+ - [WatchtowrAPI\Model.CryptographyPolicyProtocolVersion](docs/CryptographyPolicyProtocolVersion.md)
+ - [WatchtowrAPI\Model.CryptographyQuantumStatusCount](docs/CryptographyQuantumStatusCount.md)
+ - [WatchtowrAPI\Model.CryptographyService](docs/CryptographyService.md)
+ - [WatchtowrAPI\Model.CryptographyServiceCertificate](docs/CryptographyServiceCertificate.md)
+ - [WatchtowrAPI\Model.CryptographyServiceTlsProfile](docs/CryptographyServiceTlsProfile.md)
+ - [WatchtowrAPI\Model.CryptographySummary](docs/CryptographySummary.md)
+ - [WatchtowrAPI\Model.CryptographySummaryResponse](docs/CryptographySummaryResponse.md)
+ - [WatchtowrAPI\Model.CryptographyTodayStatusCount](docs/CryptographyTodayStatusCount.md)
+ - [WatchtowrAPI\Model.CryptographyTrendDay](docs/CryptographyTrendDay.md)
  - [WatchtowrAPI\Model.DeleteClientBusinessUnitResponseDto](docs/DeleteClientBusinessUnitResponseDto.md)
  - [WatchtowrAPI\Model.DeleteClientBusinessUnitRuleResponseDto](docs/DeleteClientBusinessUnitRuleResponseDto.md)
  - [WatchtowrAPI\Model.DeleteNoteSucces](docs/DeleteNoteSucces.md)
@@ -556,6 +578,8 @@ Class | Method | HTTP request | Description
  - [WatchtowrAPI\Model.PaginatedClientSaasPlatform](docs/PaginatedClientSaasPlatform.md)
  - [WatchtowrAPI\Model.PaginatedClientSeedData](docs/PaginatedClientSeedData.md)
  - [WatchtowrAPI\Model.PaginatedClientSubdomain](docs/PaginatedClientSubdomain.md)
+ - [WatchtowrAPI\Model.PaginatedCryptographyAlgorithms](docs/PaginatedCryptographyAlgorithms.md)
+ - [WatchtowrAPI\Model.PaginatedCryptographyServices](docs/PaginatedCryptographyServices.md)
  - [WatchtowrAPI\Model.PaginatedHunts](docs/PaginatedHunts.md)
  - [WatchtowrAPI\Model.PaginatedPointOfInterest](docs/PaginatedPointOfInterest.md)
  - [WatchtowrAPI\Model.PaginatedServiceInformationResponse](docs/PaginatedServiceInformationResponse.md)
@@ -594,6 +618,7 @@ Class | Method | HTTP request | Description
  - [WatchtowrAPI\Model.UpdateApiDocumentationStatusDto](docs/UpdateApiDocumentationStatusDto.md)
  - [WatchtowrAPI\Model.UpdateClientBusinessUnitDto](docs/UpdateClientBusinessUnitDto.md)
  - [WatchtowrAPI\Model.UpdateClientCloudAssetStatusDto](docs/UpdateClientCloudAssetStatusDto.md)
+ - [WatchtowrAPI\Model.UpdateClientCompromisedEndpointStatusDto](docs/UpdateClientCompromisedEndpointStatusDto.md)
  - [WatchtowrAPI\Model.UpdateClientCustomPropertyDto](docs/UpdateClientCustomPropertyDto.md)
  - [WatchtowrAPI\Model.UpdateClientEngineSettingsDto](docs/UpdateClientEngineSettingsDto.md)
  - [WatchtowrAPI\Model.UpdateClientFindingStateRequestBody](docs/UpdateClientFindingStateRequestBody.md)

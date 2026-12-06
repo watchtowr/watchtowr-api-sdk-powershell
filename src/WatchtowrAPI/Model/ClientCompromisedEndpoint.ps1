@@ -34,11 +34,27 @@ Operating system of the compromised endpoint
 .PARAMETER MalwarePath
 File path where the malware was located
 .PARAMETER Country
-Country where the compromised endpoint is located
+The ISO 3166-1 alpha-2 code of the country where the compromised endpoint is located, worked out from its IP address. N/A when unknown.
 .PARAMETER DiscoveryType
-Method used to discover the compromised endpoint
+The type of the monitored value that matched the compromised endpoint.
 .PARAMETER DiscoveryValue
-Value used for discovery (e.g., credential, domain)
+The monitored email address or URL that matched the compromised endpoint.
+.PARAMETER DiscoveryUrl
+The URL that the discovered credentials were used on.
+.PARAMETER DiscoveryLoginUsername
+The username that the discovered credentials logged in with.
+.PARAMETER StatusReason
+The reason given for the current status.
+.PARAMETER ResolvedBy
+The user who marked the compromised endpoint as resolved.
+.PARAMETER ResolvedAt
+The date and time when the compromised endpoint was marked as resolved.
+.PARAMETER UnrelatedBy
+The user who marked the compromised endpoint as unrelated to the organization.
+.PARAMETER UnrelatedAt
+The date and time when the compromised endpoint was marked as unrelated to the organization.
+.PARAMETER HarvestedCredentialsCount
+The number of credentials harvested from the compromised endpoint.
 .PARAMETER CreatedAt
 Date when the endpoint was first discovered
 .PARAMETER UpdatedAt
@@ -83,6 +99,7 @@ function Initialize-ClientCompromisedEndpoint {
         [String]
         ${Country},
         [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("email", "url")]
         [String]
         ${DiscoveryType},
         [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true)]
@@ -90,8 +107,32 @@ function Initialize-ClientCompromisedEndpoint {
         ${DiscoveryValue},
         [Parameter(Position = 12, ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${CreatedAt},
+        ${DiscoveryUrl},
         [Parameter(Position = 13, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${DiscoveryLoginUsername},
+        [Parameter(Position = 14, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${StatusReason},
+        [Parameter(Position = 15, ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ResolvedBy},
+        [Parameter(Position = 16, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ResolvedAt},
+        [Parameter(Position = 17, ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${UnrelatedBy},
+        [Parameter(Position = 18, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${UnrelatedAt},
+        [Parameter(Position = 19, ValueFromPipelineByPropertyName = $true)]
+        [Int64]
+        ${HarvestedCredentialsCount},
+        [Parameter(Position = 20, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${CreatedAt},
+        [Parameter(Position = 21, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${UpdatedAt}
     )
@@ -110,6 +151,10 @@ function Initialize-ClientCompromisedEndpoint {
 
         if ($null -eq $Status) {
             throw "invalid value for 'Status', 'Status' cannot be null."
+        }
+
+        if ($null -eq $HarvestedCredentialsCount) {
+            throw "invalid value for 'HarvestedCredentialsCount', 'HarvestedCredentialsCount' cannot be null."
         }
 
         if ($null -eq $CreatedAt) {
@@ -134,6 +179,14 @@ function Initialize-ClientCompromisedEndpoint {
             "country" = ${Country}
             "discoveryType" = ${DiscoveryType}
             "discoveryValue" = ${DiscoveryValue}
+            "discoveryUrl" = ${DiscoveryUrl}
+            "discoveryLoginUsername" = ${DiscoveryLoginUsername}
+            "statusReason" = ${StatusReason}
+            "resolvedBy" = ${ResolvedBy}
+            "resolvedAt" = ${ResolvedAt}
+            "unrelatedBy" = ${UnrelatedBy}
+            "unrelatedAt" = ${UnrelatedAt}
+            "harvestedCredentialsCount" = ${HarvestedCredentialsCount}
             "createdAt" = ${CreatedAt}
             "updatedAt" = ${UpdatedAt}
         }
@@ -173,7 +226,7 @@ function ConvertFrom-JsonToClientCompromisedEndpoint {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ClientCompromisedEndpoint
-        $AllProperties = ("id", "hostname", "ip", "stealerId", "stealerFamily", "status", "dateCompromised", "operatingSystem", "malwarePath", "country", "discoveryType", "discoveryValue", "createdAt", "updatedAt")
+        $AllProperties = ("id", "hostname", "ip", "stealerId", "stealerFamily", "status", "dateCompromised", "operatingSystem", "malwarePath", "country", "discoveryType", "discoveryValue", "discoveryUrl", "discoveryLoginUsername", "statusReason", "resolvedBy", "resolvedAt", "unrelatedBy", "unrelatedAt", "harvestedCredentialsCount", "createdAt", "updatedAt")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -256,6 +309,54 @@ function ConvertFrom-JsonToClientCompromisedEndpoint {
             $DiscoveryValue = $JsonParameters.PSobject.Properties["discoveryValue"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "discoveryUrl"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'discoveryUrl' missing."
+        } else {
+            $DiscoveryUrl = $JsonParameters.PSobject.Properties["discoveryUrl"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "discoveryLoginUsername"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'discoveryLoginUsername' missing."
+        } else {
+            $DiscoveryLoginUsername = $JsonParameters.PSobject.Properties["discoveryLoginUsername"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "statusReason"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'statusReason' missing."
+        } else {
+            $StatusReason = $JsonParameters.PSobject.Properties["statusReason"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "resolvedBy"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'resolvedBy' missing."
+        } else {
+            $ResolvedBy = $JsonParameters.PSobject.Properties["resolvedBy"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "resolvedAt"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'resolvedAt' missing."
+        } else {
+            $ResolvedAt = $JsonParameters.PSobject.Properties["resolvedAt"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "unrelatedBy"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'unrelatedBy' missing."
+        } else {
+            $UnrelatedBy = $JsonParameters.PSobject.Properties["unrelatedBy"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "unrelatedAt"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'unrelatedAt' missing."
+        } else {
+            $UnrelatedAt = $JsonParameters.PSobject.Properties["unrelatedAt"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "harvestedCredentialsCount"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'harvestedCredentialsCount' missing."
+        } else {
+            $HarvestedCredentialsCount = $JsonParameters.PSobject.Properties["harvestedCredentialsCount"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "createdAt"))) {
             throw "Error! JSON cannot be serialized due to the required property 'createdAt' missing."
         } else {
@@ -281,6 +382,14 @@ function ConvertFrom-JsonToClientCompromisedEndpoint {
             "country" = ${Country}
             "discoveryType" = ${DiscoveryType}
             "discoveryValue" = ${DiscoveryValue}
+            "discoveryUrl" = ${DiscoveryUrl}
+            "discoveryLoginUsername" = ${DiscoveryLoginUsername}
+            "statusReason" = ${StatusReason}
+            "resolvedBy" = ${ResolvedBy}
+            "resolvedAt" = ${ResolvedAt}
+            "unrelatedBy" = ${UnrelatedBy}
+            "unrelatedAt" = ${UnrelatedAt}
+            "harvestedCredentialsCount" = ${HarvestedCredentialsCount}
             "createdAt" = ${CreatedAt}
             "updatedAt" = ${UpdatedAt}
         }

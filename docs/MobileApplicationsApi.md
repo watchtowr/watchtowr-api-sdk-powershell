@@ -4,7 +4,7 @@ All URIs are relative to *https://your-tenant-id.sg.client.watchtowr.io*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**Set-MobileAppToBusinessUnits**](MobileApplicationsApi.md#Set-MobileAppToBusinessUnits) | **POST** /api/client/assets/mobileApp/show/{id}/business-units | Assign Mobile App to Business Units
+[**Set-MobileAppToBusinessUnits**](MobileApplicationsApi.md#Set-MobileAppToBusinessUnits) | **POST** /api/client/assets/mobileApp/show/{id}/business-units | Assign Mobile Application to Business Units
 [**New-CustomPropertyMobileApp**](MobileApplicationsApi.md#New-CustomPropertyMobileApp) | **POST** /api/client/assets/mobileApp/show/{id}/custom-property | Create Custom Property
 [**New-NoteMobileApp**](MobileApplicationsApi.md#New-NoteMobileApp) | **POST** /api/client/assets/mobileApp/show/{id}/note | Create Note
 [**Invoke-DeleteCustomPropertyMobileApp**](MobileApplicationsApi.md#Invoke-DeleteCustomPropertyMobileApp) | **DELETE** /api/client/assets/mobileApp/show/{id}/custom-property/{customPropertyId} | Delete Custom Property
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 [**Get-CustomPropertiesMobileApp**](MobileApplicationsApi.md#Get-CustomPropertiesMobileApp) | **GET** /api/client/assets/mobileApp/show/{id}/custom-properties | List Custom Properties
 [**Get-ListAssetMobileApps**](MobileApplicationsApi.md#Get-ListAssetMobileApps) | **GET** /api/client/assets/mobileApp/list | List Mobile Applications
 [**Set-CriticalityMobileApp**](MobileApplicationsApi.md#Set-CriticalityMobileApp) | **PUT** /api/client/assets/mobileApp/show/{id}/criticality | Set Criticality
-[**Invoke-UnassignMobileAppFromBusinessUnits**](MobileApplicationsApi.md#Invoke-UnassignMobileAppFromBusinessUnits) | **DELETE** /api/client/assets/mobileApp/show/{id}/business-units | Unassign Mobile App from Business Units
+[**Invoke-UnassignMobileAppFromBusinessUnits**](MobileApplicationsApi.md#Invoke-UnassignMobileAppFromBusinessUnits) | **DELETE** /api/client/assets/mobileApp/show/{id}/business-units | Unassign Mobile Application from Business Units
 [**Update-AssetMobileAppStatus**](MobileApplicationsApi.md#Update-AssetMobileAppStatus) | **PUT** /api/client/assets/mobileApp/update-status/{id} | Update Status
 [**Update-CustomPropertyMobileApp**](MobileApplicationsApi.md#Update-CustomPropertyMobileApp) | **PUT** /api/client/assets/mobileApp/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 [**Update-NoteMobileApp**](MobileApplicationsApi.md#Update-NoteMobileApp) | **PUT** /api/client/assets/mobileApp/show/{id}/note/{noteId} | Update Note
@@ -27,19 +27,19 @@ Method | HTTP request | Description
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Id] <Int64><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-AssetBusinessUnitIdsDTO] <PSCustomObject><br>
 
-Assign Mobile App to Business Units
+Assign Mobile Application to Business Units
 
-Assign a specific Mobile App asset to a list of Business Units
+Assign a specific mobile application asset to a list of business units.
 
 ### Example
 ```powershell
 # general setting of the PowerShell module, e.g. base URL, authentication, etc
 $Configuration = Get-Configuration
 
-$Id = 789 # Int64 | The Mobile App asset's ID.
+$Id = 789 # Int64 | The Mobile Application asset's ID.
 $AssetBusinessUnitIdsDTO = Initialize-AssetBusinessUnitIdsDTO -BusinessUnitIds 0 # AssetBusinessUnitIdsDTO | 
 
-# Assign Mobile App to Business Units
+# Assign Mobile Application to Business Units
 try {
     $Result = Set-MobileAppToBusinessUnits -Id $Id -AssetBusinessUnitIdsDTO $AssetBusinessUnitIdsDTO
 } catch {
@@ -52,7 +52,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **Id** | **Int64**| The Mobile App asset&#39;s ID. | 
+ **Id** | **Int64**| The Mobile Application asset&#39;s ID. | 
  **AssetBusinessUnitIdsDTO** | [**AssetBusinessUnitIdsDTO**](AssetBusinessUnitIdsDTO.md)|  | 
 
 ### Return type
@@ -552,14 +552,14 @@ Name | Type | Description  | Notes
 
 Set Criticality
 
-Set or update the criticality level of a specific Mobile App asset.
+Set or update the criticality level of a specific Mobile Application asset.
 
 ### Example
 ```powershell
 # general setting of the PowerShell module, e.g. base URL, authentication, etc
 $Configuration = Get-Configuration
 
-$Id = 789 # Int64 | The asset ID of the Mobile App to set criticality for.
+$Id = 789 # Int64 | The asset ID of the Mobile Application to set criticality for.
 $SetCriticalityDto = Initialize-SetCriticalityDto -Criticality "High" # SetCriticalityDto | 
 
 # Set Criticality
@@ -575,7 +575,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **Id** | **Int64**| The asset ID of the Mobile App to set criticality for. | 
+ **Id** | **Int64**| The asset ID of the Mobile Application to set criticality for. | 
  **SetCriticalityDto** | [**SetCriticalityDto**](SetCriticalityDto.md)|  | 
 
 ### Return type
@@ -599,19 +599,19 @@ Name | Type | Description  | Notes
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Id] <Int64><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-BusinessUnitIds] <String[]><br>
 
-Unassign Mobile App from Business Units
+Unassign Mobile Application from Business Units
 
-Unassign a specific Mobile App asset from a list of Business Units
+Unassign a specific mobile application asset from a list of business units.
 
 ### Example
 ```powershell
 # general setting of the PowerShell module, e.g. base URL, authentication, etc
 $Configuration = Get-Configuration
 
-$Id = 789 # Int64 | The Mobile App asset's ID.
+$Id = 789 # Int64 | The Mobile Application asset's ID.
 $BusinessUnitIds = "MyBusinessUnitIds" # String[] | List of comma-separated business unit IDs to unassign from the asset.
 
-# Unassign Mobile App from Business Units
+# Unassign Mobile Application from Business Units
 try {
     $Result = Invoke-UnassignMobileAppFromBusinessUnits -Id $Id -BusinessUnitIds $BusinessUnitIds
 } catch {
@@ -624,7 +624,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **Id** | **Int64**| The Mobile App asset&#39;s ID. | 
+ **Id** | **Int64**| The Mobile Application asset&#39;s ID. | 
  **BusinessUnitIds** | [**String[]**](String.md)| List of comma-separated business unit IDs to unassign from the asset. | 
 
 ### Return type

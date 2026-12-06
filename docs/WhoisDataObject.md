@@ -3,24 +3,24 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Org** | **String** | org | [optional] 
-**City** | **String** | city | [optional] 
-**Name** | **String** | name | [optional] 
-**State** | **String** | state | [optional] 
+**Org** | **String** | Organization of the registrant. | [optional] 
+**City** | **String** | City of the registrant. | [optional] 
+**Name** | **String** | Name of the registrant. | [optional] 
+**State** | **String** | State or province of the registrant. | [optional] 
 **Dnssec** | [**WhoisDataObjectDnssec**](WhoisDataObjectDnssec.md) |  | [optional] 
 **Emails** | [**WhoisDataObjectEmails**](WhoisDataObjectEmails.md) |  | [optional] 
 **Status** | [**WhoisDataObjectStatus**](WhoisDataObjectStatus.md) |  | [optional] 
-**Address** | **String** | address | [optional] 
-**Country** | **String** | country | [optional] 
-**Zipcode** | **String** | zipcode | [optional] 
-**Registrar** | **String** | registrar | [optional] 
-**DomainName** | **String** | domain_name | [optional] 
+**Address** | **String** | Street address of the registrant. | [optional] 
+**Country** | **String** | Country of the registrant. | [optional] 
+**Zipcode** | **String** | Postal code of the registrant. | [optional] 
+**Registrar** | **String** | Registrar of the domain. | [optional] 
+**DomainName** | **String** | Domain name. | [optional] 
 **NameServers** | [**WhoisDataObjectNameServers**](WhoisDataObjectNameServers.md) |  | [optional] 
-**ReferralUrl** | **String** | referral_url | [optional] 
-**WhoisServer** | **String** | whois_server | [optional] 
+**ReferralUrl** | **String** | Referral URL of the registrar. | [optional] 
+**WhoisServer** | **String** | WHOIS server of the registrar. | [optional] 
 **CreationDate** | [**WhoisDataObjectCreationDate**](WhoisDataObjectCreationDate.md) |  | [optional] 
 **ExpirationDate** | [**WhoisDataObjectExpirationDate**](WhoisDataObjectExpirationDate.md) |  | [optional] 
-**Message** | **String** | Explains why no whois record is present. When set, it is the only field returned. | [optional] 
+**Message** | **String** | Explains why no WHOIS record is present. When set, it is the only field returned. | [optional] 
 
 ## Examples
 

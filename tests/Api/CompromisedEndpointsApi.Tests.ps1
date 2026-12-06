@@ -7,6 +7,22 @@
 #
 
 Describe -tag 'WatchtowrAPI' -name 'CompromisedEndpointsApi' {
+    Context 'Get-CompromisedEndpointDetails' {
+        It 'Test Get-CompromisedEndpointDetails' {
+            #$TestResult = Get-CompromisedEndpointDetails -Id "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-CompromisedEndpointsSummary' {
+        It 'Test Get-CompromisedEndpointsSummary' {
+            #$TestResult = Get-CompromisedEndpointsSummary
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'Get-ListCompromisedEndpointHarvestedCredentials' {
         It 'Test Get-ListCompromisedEndpointHarvestedCredentials' {
             #$TestResult = Get-ListCompromisedEndpointHarvestedCredentials -Id "TEST_VALUE" -Page "TEST_VALUE" -PageSize "TEST_VALUE" -Query "TEST_VALUE" -Usernames "TEST_VALUE" -SortBy "TEST_VALUE" -SortOrder "TEST_VALUE"
@@ -18,6 +34,14 @@ Describe -tag 'WatchtowrAPI' -name 'CompromisedEndpointsApi' {
     Context 'Get-ListCompromisedEndpoints' {
         It 'Test Get-ListCompromisedEndpoints' {
             #$TestResult = Get-ListCompromisedEndpoints -Page "TEST_VALUE" -PageSize "TEST_VALUE" -Query "TEST_VALUE" -StealerFamilies "TEST_VALUE" -OperatingSystems "TEST_VALUE" -Countries "TEST_VALUE" -Statuses "TEST_VALUE" -CompromisedFrom "TEST_VALUE" -CompromisedTo "TEST_VALUE" -CreatedFrom "TEST_VALUE" -CreatedTo "TEST_VALUE" -SortBy "TEST_VALUE" -SortOrder "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Update-CompromisedEndpointStatus' {
+        It 'Test Update-CompromisedEndpointStatus' {
+            #$TestResult = Update-CompromisedEndpointStatus -Id "TEST_VALUE" -UpdateClientCompromisedEndpointStatusDto "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

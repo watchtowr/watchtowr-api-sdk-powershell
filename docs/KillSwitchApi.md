@@ -56,7 +56,7 @@ This endpoint does not need any parameter.
 
 Update Kill Switch
 
-Enable or disable the kill switch. Administrator or User role required.
+Enable or disable the kill switch. Admin or User role required.
 
 ### Example
 ```powershell

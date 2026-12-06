@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 Assign Cloud Storage to Business Units
 
-Assign a specific Cloud Storage asset to a list of Business Units
+Assign a specific cloud storage asset to a list of business units.
 
 ### Example
 ```powershell
@@ -601,7 +601,7 @@ Name | Type | Description  | Notes
 
 Unassign Cloud Storage from Business Units
 
-Unassign a specific Cloud Storage asset from a list of Business Units
+Unassign a specific cloud storage asset from a list of business units.
 
 ### Example
 ```powershell

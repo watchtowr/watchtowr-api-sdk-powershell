@@ -915,7 +915,7 @@ Filter findings by a list of comma-separated statuses they're tagged with. Defau
 Filter findings by a list of comma-separated business unit IDs that they're related to. Each ID must be a positive integer.
 
 .PARAMETER FindingImpactThreshold
-Impact Setting: * High - Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All - All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
+Impact Setting: * High — Prioritized Findings (vulnerabilities, misconfigurations and weaknesses) that could have an immediate, direct impact on your organization's security posture. * All — All Findings, a broader range of findings that may not directly impact your organization's security posture, but may represent deviations from best practices.
 
 .PARAMETER FindingTitle
 Search findings by title contents.

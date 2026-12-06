@@ -40,7 +40,7 @@ No description available.
 .PARAMETER Hypothesis
 Hypothesis
 .PARAMETER References
-references
+Reference URLs for the hunt.
 .PARAMETER CompletedAt
 Completed at
 .PARAMETER CompletedBy

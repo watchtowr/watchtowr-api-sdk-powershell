@@ -48,6 +48,9 @@ Sort order
 .PARAMETER Sources
 Filter by sources
 
+.PARAMETER StealerId
+The stealer ID of a compromised endpoint, to list the attempts made with its credentials.
+
 .PARAMETER BusinessUnitIds
 Filter by business unit IDs (for users with business unit restrictions)
 
@@ -99,6 +102,9 @@ function Get-ListCredentialAttemptLogs {
         [String[]]
         ${Sources},
         [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${StealerId},
+        [Parameter(Position = 12, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [System.Nullable[Decimal][]]
         ${BusinessUnitIds},
         [Switch]
@@ -166,6 +172,10 @@ function Get-ListCredentialAttemptLogs {
 
         if ($Sources) {
             $LocalVarQueryParameters['sources'] = $Sources
+        }
+
+        if ($StealerId) {
+            $LocalVarQueryParameters['stealerId'] = $StealerId
         }
 
         if ($BusinessUnitIds) {

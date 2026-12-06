@@ -33,10 +33,12 @@ Credentials used in the attempt
 Affected asset information
 .PARAMETER FindingId
 Finding ID if associated
+.PARAMETER StealerId
+The stealer ID of the compromised endpoint whose credentials were used. Null when the attempt does not come from a compromised endpoint, or when the caller cannot view compromised endpoints.
 .PARAMETER CreatedAt
 Creation date
 .PARAMETER SourceMetadata
-Source metadata containing additional contextual information about the credential attempt
+Source metadata containing additional contextual information about the credential attempt. The stealer ID is left out when the caller cannot view compromised endpoints.
 .OUTPUTS
 
 ClientCredentialsLog<PSCustomObject>
@@ -76,8 +78,11 @@ function Initialize-ClientCredentialsLog {
         ${FindingId},
         [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${CreatedAt},
+        ${StealerId},
         [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${CreatedAt},
+        [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${SourceMetadata}
     )
@@ -121,6 +126,7 @@ function Initialize-ClientCredentialsLog {
             "credentials" = ${Credentials}
             "affectedAsset" = ${AffectedAsset}
             "findingId" = ${FindingId}
+            "stealerId" = ${StealerId}
             "createdAt" = ${CreatedAt}
             "sourceMetadata" = ${SourceMetadata}
         }
@@ -160,7 +166,7 @@ function ConvertFrom-JsonToClientCredentialsLog {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ClientCredentialsLog
-        $AllProperties = ("id", "technology", "rawAsset", "status", "attemptedAt", "source", "credentials", "affectedAsset", "findingId", "createdAt", "sourceMetadata")
+        $AllProperties = ("id", "technology", "rawAsset", "status", "attemptedAt", "source", "credentials", "affectedAsset", "findingId", "stealerId", "createdAt", "sourceMetadata")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -225,6 +231,12 @@ function ConvertFrom-JsonToClientCredentialsLog {
             $FindingId = $JsonParameters.PSobject.Properties["findingId"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "stealerId"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'stealerId' missing."
+        } else {
+            $StealerId = $JsonParameters.PSobject.Properties["stealerId"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "createdAt"))) {
             throw "Error! JSON cannot be serialized due to the required property 'createdAt' missing."
         } else {
@@ -247,6 +259,7 @@ function ConvertFrom-JsonToClientCredentialsLog {
             "credentials" = ${Credentials}
             "affectedAsset" = ${AffectedAsset}
             "findingId" = ${FindingId}
+            "stealerId" = ${StealerId}
             "createdAt" = ${CreatedAt}
             "sourceMetadata" = ${SourceMetadata}
         }

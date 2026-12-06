@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Email** | **String** | Email address of the user to invite | 
 **RoleType** | **String** | Role type for the user | 
-**BusinessUnitIds** | **Decimal[]** | Business Unit IDs to assign (required for BU_USER roles) | [optional] 
+**BusinessUnitIds** | **Decimal[]** | Business unit IDs to assign. Required when &#x60;roleType&#x60; is &#x60;BU_USER&#x60; or &#x60;BU_USER_READ_ONLY&#x60;. | [optional] 
 
 ## Examples
 

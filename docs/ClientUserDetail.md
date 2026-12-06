@@ -5,7 +5,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **Int64** | User ID | 
 **Name** | **String** | User name | 
-**Email** | **String** | User email | 
+**Email** | **String** | User email address | 
 **Title** | **String** | User title | 
 **MobilePhoneNumber** | **String** | Mobile phone number (masked) | 
 **OfficePhoneNumber** | **String** | Office phone number (masked) | 

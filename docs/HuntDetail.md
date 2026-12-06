@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **Title** | **String** | Title | 
 **Description** | **String** |  | 
 **Hypothesis** | **String** | Hypothesis | 
-**References** | **String[]** | references | 
+**References** | **String[]** | Reference URLs for the hunt. | 
 **CompletedAt** | **System.DateTime** | Completed at | 
 **CompletedBy** | **String** | Completed by | [optional] 
 **RequestedBy** | **String** | Requested by | 

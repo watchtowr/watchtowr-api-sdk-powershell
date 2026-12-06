@@ -20,7 +20,7 @@ User ID
 .PARAMETER Name
 User name
 .PARAMETER Email
-User email
+User email address
 .PARAMETER Title
 User title
 .PARAMETER MobilePhoneNumber

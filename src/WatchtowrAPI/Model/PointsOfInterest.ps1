@@ -44,7 +44,7 @@ Suppressed at timestamp
 .PARAMETER IsPermanentSuppression
 Whether the Point of Interest is permanently suppressed
 .PARAMETER FindingId
-Finding ID if the POI has been converted to a finding
+Finding ID if the PoI has been converted to a finding.
 .OUTPUTS
 
 PointsOfInterest<PSCustomObject>

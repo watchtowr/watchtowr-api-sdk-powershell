@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**VarData** | [**WhitelistIpData[]**](WhitelistIpData.md) | List of whitelisted IPs | 
+**VarData** | [**WhitelistIpData[]**](WhitelistIpData.md) | List of allowlisted IPs | 
 
 ## Examples
 

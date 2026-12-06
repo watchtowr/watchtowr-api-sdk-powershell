@@ -10,7 +10,7 @@ Describe -tag 'WatchtowrAPI' -name 'ClientCompromisedEndpoint' {
     Context 'ClientCompromisedEndpoint' {
         It 'Initialize-ClientCompromisedEndpoint' {
             # a simple test to create an object
-            #$NewObject = Initialize-ClientCompromisedEndpoint -Id "TEST_VALUE" -Hostname "TEST_VALUE" -Ip "TEST_VALUE" -StealerId "TEST_VALUE" -StealerFamily "TEST_VALUE" -Status "TEST_VALUE" -DateCompromised "TEST_VALUE" -OperatingSystem "TEST_VALUE" -MalwarePath "TEST_VALUE" -Country "TEST_VALUE" -DiscoveryType "TEST_VALUE" -DiscoveryValue "TEST_VALUE" -CreatedAt "TEST_VALUE" -UpdatedAt "TEST_VALUE"
+            #$NewObject = Initialize-ClientCompromisedEndpoint -Id "TEST_VALUE" -Hostname "TEST_VALUE" -Ip "TEST_VALUE" -StealerId "TEST_VALUE" -StealerFamily "TEST_VALUE" -Status "TEST_VALUE" -DateCompromised "TEST_VALUE" -OperatingSystem "TEST_VALUE" -MalwarePath "TEST_VALUE" -Country "TEST_VALUE" -DiscoveryType "TEST_VALUE" -DiscoveryValue "TEST_VALUE" -DiscoveryUrl "TEST_VALUE" -DiscoveryLoginUsername "TEST_VALUE" -StatusReason "TEST_VALUE" -ResolvedBy "TEST_VALUE" -ResolvedAt "TEST_VALUE" -UnrelatedBy "TEST_VALUE" -UnrelatedAt "TEST_VALUE" -HarvestedCredentialsCount "TEST_VALUE" -CreatedAt "TEST_VALUE" -UpdatedAt "TEST_VALUE"
             #$NewObject | Should -BeOfType ClientCompromisedEndpoint
             #$NewObject.property | Should -Be 0
         }

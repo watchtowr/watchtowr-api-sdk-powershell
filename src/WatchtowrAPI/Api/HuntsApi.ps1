@@ -43,7 +43,7 @@ Filter hunts updated after a given date and time.
 Filter hunts updated before a given date and time.
 
 .PARAMETER ResourceFilter
-General
+Filter hunts by their results: `hasAssetsOrFindings`, `hasFindings`, `investigate`, or `notAffected`.
 
 .PARAMETER Resolved
 Filter hunts by resolution status. `true` returns resolved hunts, `false` returns unresolved hunts.

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 Get Security Posture Dashboard
 
-Retrieve consolidated security posture dashboard statistics
+Retrieve consolidated security posture dashboard statistics.
 
 ### Example
 ```powershell

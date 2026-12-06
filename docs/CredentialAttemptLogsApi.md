@@ -21,6 +21,7 @@ Method | HTTP request | Description
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-SortBy] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-SortOrder] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Sources] <String[]><br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-StealerId] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-BusinessUnitIds] <System.Nullable[Decimal][]><br>
 
 List Credential Attempt Logs
@@ -43,11 +44,12 @@ $CreatedTo = "2022-02-23T22:00:00.000Z" # String | Filter credential attempt log
 $SortBy = "attempted_at" # String | Sort by field (optional) (default to "attempted_at")
 $SortOrder = "ASC" # String | Sort order (optional) (default to "DESC")
 $Sources = "Compromised Endpoint" # String[] | Filter by sources (optional)
+$StealerId = "MyStealerId" # String | The stealer ID of a compromised endpoint, to list the attempts made with its credentials. (optional)
 $BusinessUnitIds = 0 # Decimal[] | Filter by business unit IDs (for users with business unit restrictions) (optional)
 
 # List Credential Attempt Logs
 try {
-    $Result = Get-ListCredentialAttemptLogs -Page $Page -PageSize $PageSize -Technologies $Technologies -AssetName $AssetName -Username $Username -Statuses $Statuses -CreatedFrom $CreatedFrom -CreatedTo $CreatedTo -SortBy $SortBy -SortOrder $SortOrder -Sources $Sources -BusinessUnitIds $BusinessUnitIds
+    $Result = Get-ListCredentialAttemptLogs -Page $Page -PageSize $PageSize -Technologies $Technologies -AssetName $AssetName -Username $Username -Statuses $Statuses -CreatedFrom $CreatedFrom -CreatedTo $CreatedTo -SortBy $SortBy -SortOrder $SortOrder -Sources $Sources -StealerId $StealerId -BusinessUnitIds $BusinessUnitIds
 } catch {
     Write-Host ("Exception occurred when calling Get-ListCredentialAttemptLogs: {0}" -f ($_.ErrorDetails | ConvertFrom-Json))
     Write-Host ("Response headers: {0}" -f ($_.Exception.Response.Headers | ConvertTo-Json))
@@ -69,6 +71,7 @@ Name | Type | Description  | Notes
  **SortBy** | **String**| Sort by field | [optional] [default to &quot;attempted_at&quot;]
  **SortOrder** | **String**| Sort order | [optional] [default to &quot;DESC&quot;]
  **Sources** | [**String[]**](String.md)| Filter by sources | [optional] 
+ **StealerId** | **String**| The stealer ID of a compromised endpoint, to list the attempts made with its credentials. | [optional] 
  **BusinessUnitIds** | [**Decimal[]**](Decimal.md)| Filter by business unit IDs (for users with business unit restrictions) | [optional] 
 
 ### Return type

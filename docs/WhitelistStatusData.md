@@ -3,7 +3,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enabled** | **Boolean** | Current whitelisting status | 
+**Enabled** | **Boolean** | Current allowlisting status | 
 
 ## Examples
 

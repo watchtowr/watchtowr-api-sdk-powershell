@@ -103,7 +103,7 @@ The number of items to be included on each page of paginated results. If the pag
 Include listings with closed ports.
 
 .PARAMETER IncludeNoService
-Include listings without a service
+Include listings without a service.
 
 .PARAMETER CreatedFrom
 Filter ports created after a given date and time.

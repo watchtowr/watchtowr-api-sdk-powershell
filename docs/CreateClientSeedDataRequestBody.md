@@ -4,7 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **VarData** | [**ClientSeedDataDto[]**](ClientSeedDataDto.md) | JSON array listing seed data assets to submit for review. | 
-**BusinessUnits** | [**FilterByBusinessUnitInput[]**](FilterByBusinessUnitInput.md) | List of business units to allocate new assets to. -1 indicates UNASSIGNED business unit | [optional] 
+**BusinessUnits** | [**FilterByBusinessUnitInput[]**](FilterByBusinessUnitInput.md) | List of business units to allocate new assets to. -1 indicates the unassigned business unit. | [optional] 
 
 ## Examples
 

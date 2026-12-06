@@ -38,7 +38,7 @@ List of integrations matched by this rule
 .PARAMETER IncludeAllIntegrations
 Whether to include all integrations
 .PARAMETER CreatedAt
-Created At
+Created at
 .OUTPUTS
 
 ClientBusinessUnitRuleDetail<PSCustomObject>
