@@ -4,7 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **VarData** | [**ClientBusinessUnitRuleDetail**](ClientBusinessUnitRuleDetail.md) |  | 
-**Rules** | [**ClientBusinessUnitRuleDetail[]**](ClientBusinessUnitRuleDetail.md) | All rules created by this request (use this for multi-rule responses) | 
+**Rules** | [**ClientBusinessUnitRuleDetail[]**](ClientBusinessUnitRuleDetail.md) | All rules created by this request (use this for multi-rule responses). A keyword request that sends keyword_matchers creates one rule for each keyword. | 
 
 ## Examples
 

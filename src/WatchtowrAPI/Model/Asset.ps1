@@ -50,7 +50,7 @@ Super type
 .PARAMETER Metadata
 Metadata
 .PARAMETER EngineSettings
-Engine coverage settings. Present on domain, container, and IP hunt assets; omitted for other asset types.
+Engine coverage settings. Present on domain, subdomain, container, and IP hunt assets; omitted for other asset types.
 .OUTPUTS
 
 Asset<PSCustomObject>

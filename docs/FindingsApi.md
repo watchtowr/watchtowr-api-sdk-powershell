@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**Get-FindingNotes**](FindingsApi.md#Get-FindingNotes) | **GET** /api/client/findings/show/{id}/notes | List Finding Notes
 [**Get-ListFindings**](FindingsApi.md#Get-ListFindings) | **GET** /api/client/findings/list | List Findings
 [**Start-SpecificFindingRetest**](FindingsApi.md#Start-SpecificFindingRetest) | **POST** /api/client/findings/retest/{finding_id} | Retest Finding
+[**Start-SpecificFindingWafCheck**](FindingsApi.md#Start-SpecificFindingWafCheck) | **POST** /api/client/findings/waf-check/{finding_id} | WAF Check Finding
 [**Update-CustomPropertyFinding**](FindingsApi.md#Update-CustomPropertyFinding) | **PUT** /api/client/findings/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 [**Update-FindingNote**](FindingsApi.md#Update-FindingNote) | **PUT** /api/client/findings/show/{id}/note/{noteId} | Update Finding Note
 [**Update-FindingState**](FindingsApi.md#Update-FindingState) | **POST** /api/client/findings/state/{id} | Update Finding State
@@ -659,6 +660,52 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ClientFindingRetestResponse**](ClientFindingRetestResponse.md) (PSCustomObject)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+<a id="Start-SpecificFindingWafCheck"></a>
+# **Start-SpecificFindingWafCheck**
+> ClientFindingWafCheckResponse Start-SpecificFindingWafCheck<br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-FindingId] <Int64><br>
+
+WAF Check Finding
+
+Initiate a WAF check for a specific finding.
+
+### Example
+```powershell
+# general setting of the PowerShell module, e.g. base URL, authentication, etc
+$Configuration = Get-Configuration
+
+$FindingId = 789 # Int64 | The ID of the finding to WAF check.
+
+# WAF Check Finding
+try {
+    $Result = Start-SpecificFindingWafCheck -FindingId $FindingId
+} catch {
+    Write-Host ("Exception occurred when calling Start-SpecificFindingWafCheck: {0}" -f ($_.ErrorDetails | ConvertFrom-Json))
+    Write-Host ("Response headers: {0}" -f ($_.Exception.Response.Headers | ConvertTo-Json))
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **FindingId** | **Int64**| The ID of the finding to WAF check. | 
+
+### Return type
+
+[**ClientFindingWafCheckResponse**](ClientFindingWafCheckResponse.md) (PSCustomObject)
 
 ### Authorization
 

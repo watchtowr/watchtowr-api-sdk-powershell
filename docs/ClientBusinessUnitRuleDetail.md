@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Name** | **String** | Rule name | 
 **KeywordMatcher** | **String** | Keyword for matching assets. Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %. | [optional] 
 **KeywordRuleType** | **String** | Keyword rule type. HOSTNAME: matches domain/subdomain names (default). CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names. | [optional] 
+**CertificateFields** | **String[]** | Certificate fields that a TLS_SSL keyword rule matches against. Omitted for other rules. TLS_SSL rules created without fields match the SAN list and the common name. | [optional] 
 **Country** | **String** | Geographical location 2-letter country code (ISO 3166-1 alpha-2). Examples: SG, US, GB, AU | [optional] 
 **CascadeSubdomain** | **Boolean** | Whether to cascade to subdomains. New CNAME and TLS_SSL keyword rules always have false. Older rules of these types can show true. | 
 **CascadeIp** | **Boolean** | Whether to cascade to IPs | 
@@ -24,6 +25,7 @@ $ClientBusinessUnitRuleDetail = Initialize-WatchtowrAPIClientBusinessUnitRuleDet
  -Name Singapore Assets Rule `
  -KeywordMatcher example.com `
  -KeywordRuleType HOSTNAME `
+ -CertificateFields [&quot;SUBJECT_ALT_NAME&quot;] `
  -Country SG `
  -CascadeSubdomain true `
  -CascadeIp true `

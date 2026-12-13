@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **SubType** | **String** | Sub type | 
 **SuperType** | **String** | Super type | 
 **Metadata** | [**SystemCollectionsHashtable**](.md) | Metadata | 
-**EngineSettings** | [**ClientEngineSettings**](ClientEngineSettings.md) | Engine coverage settings. Present on domain, container, and IP hunt assets; omitted for other asset types. | [optional] 
+**EngineSettings** | [**ClientEngineSettings**](ClientEngineSettings.md) | Engine coverage settings. Present on domain, subdomain, container, and IP hunt assets; omitted for other asset types. | [optional] 
 
 ## Examples
 

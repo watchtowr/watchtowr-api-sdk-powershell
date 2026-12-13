@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 
 Create Business Unit Rule
 
-Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
+Create a new rule for a specific business unit. To create several keyword rules in one request, send `keyword_matchers`: the request creates one rule for each keyword, and the `rules` field of the response contains all of them. CNAME and TLS_SSL keyword rules do not cascade to subdomains: `cascade_subdomain` is ignored for these rule types and the rule is created with `cascade_subdomain` set to false. To cover subdomains, create a HOSTNAME rule on the same pattern.
 
 ### Example
 ```powershell
@@ -75,8 +75,9 @@ Create a new rule for a specific business unit. CNAME and TLS_SSL keyword rules 
 $Configuration = Get-Configuration
 
 $Id = 789 # Int64 | The ID of the business unit to create a rule for.
+"SUBJECT_ALT_NAME"
 $ClientIntegrationItemDto = Initialize-ClientIntegrationItemDto -IntegrationType "aws" -IntegrationId 1
-$CreateClientBusinessUnitRuleDto = Initialize-CreateClientBusinessUnitRuleDto -Name "Singapore Assets Rule" -Type "keyword" -KeywordMatcher "example.com" -KeywordRuleType "HOSTNAME" -CountryCode "SG" -Integrations $ClientIntegrationItemDto -CascadeSubdomain $true -CascadeIp $true -IncludeAllIntegrations $false # CreateClientBusinessUnitRuleDto | 
+$CreateClientBusinessUnitRuleDto = Initialize-CreateClientBusinessUnitRuleDto -Name "Singapore Assets Rule" -Type "keyword" -KeywordMatcher "example.com" -KeywordMatchers "MyKeywordMatchers" -KeywordRuleType "HOSTNAME" -CertificateFields "SUBJECT_ALT_NAME" -CountryCode "SG" -Integrations $ClientIntegrationItemDto -CascadeSubdomain $true -CascadeIp $true -IncludeAllIntegrations $false # CreateClientBusinessUnitRuleDto | 
 
 # Create Business Unit Rule
 try {

@@ -23,6 +23,8 @@ Rule name
 Keyword for matching assets. Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %.
 .PARAMETER KeywordRuleType
 Keyword rule type. HOSTNAME: matches domain/subdomain names (default). CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names.
+.PARAMETER CertificateFields
+Certificate fields that a TLS_SSL keyword rule matches against. Omitted for other rules. TLS_SSL rules created without fields match the SAN list and the common name.
 .PARAMETER Country
 Geographical location 2-letter country code (ISO 3166-1 alpha-2). Examples: SG, US, GB, AU
 .PARAMETER CascadeSubdomain
@@ -61,27 +63,31 @@ function Initialize-ClientBusinessUnitRuleDetail {
         [String]
         ${KeywordRuleType},
         [Parameter(Position = 4, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("SUBJECT_ALT_NAME", "COMMON_NAME", "ORGANIZATION")]
+        [String[]]
+        ${CertificateFields},
+        [Parameter(Position = 5, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Country},
-        [Parameter(Position = 5, ValueFromPipelineByPropertyName = $true)]
-        [Boolean]
-        ${CascadeSubdomain},
         [Parameter(Position = 6, ValueFromPipelineByPropertyName = $true)]
         [Boolean]
-        ${CascadeIp},
+        ${CascadeSubdomain},
         [Parameter(Position = 7, ValueFromPipelineByPropertyName = $true)]
+        [Boolean]
+        ${CascadeIp},
+        [Parameter(Position = 8, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${IntegrationType},
-        [Parameter(Position = 8, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Int64]]
         ${IntegrationId},
-        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${Integrations},
-        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true)]
         [Boolean]
         ${IncludeAllIntegrations},
-        [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 12, ValueFromPipelineByPropertyName = $true)]
         [System.DateTime]
         ${CreatedAt}
     )
@@ -120,6 +126,7 @@ function Initialize-ClientBusinessUnitRuleDetail {
             "name" = ${Name}
             "keyword_matcher" = ${KeywordMatcher}
             "keyword_rule_type" = ${KeywordRuleType}
+            "certificate_fields" = ${CertificateFields}
             "country" = ${Country}
             "cascade_subdomain" = ${CascadeSubdomain}
             "cascade_ip" = ${CascadeIp}
@@ -165,7 +172,7 @@ function ConvertFrom-JsonToClientBusinessUnitRuleDetail {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ClientBusinessUnitRuleDetail
-        $AllProperties = ("id", "name", "keyword_matcher", "keyword_rule_type", "country", "cascade_subdomain", "cascade_ip", "integration_type", "integration_id", "integrations", "include_all_integrations", "created_at")
+        $AllProperties = ("id", "name", "keyword_matcher", "keyword_rule_type", "certificate_fields", "country", "cascade_subdomain", "cascade_ip", "integration_type", "integration_id", "integrations", "include_all_integrations", "created_at")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -224,6 +231,12 @@ function ConvertFrom-JsonToClientBusinessUnitRuleDetail {
             $KeywordRuleType = $JsonParameters.PSobject.Properties["keyword_rule_type"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "certificate_fields"))) { #optional property not found
+            $CertificateFields = $null
+        } else {
+            $CertificateFields = $JsonParameters.PSobject.Properties["certificate_fields"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "country"))) { #optional property not found
             $Country = $null
         } else {
@@ -253,6 +266,7 @@ function ConvertFrom-JsonToClientBusinessUnitRuleDetail {
             "name" = ${Name}
             "keyword_matcher" = ${KeywordMatcher}
             "keyword_rule_type" = ${KeywordRuleType}
+            "certificate_fields" = ${CertificateFields}
             "country" = ${Country}
             "cascade_subdomain" = ${CascadeSubdomain}
             "cascade_ip" = ${CascadeIp}

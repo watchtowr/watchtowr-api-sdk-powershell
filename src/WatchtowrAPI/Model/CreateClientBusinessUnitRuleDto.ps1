@@ -20,9 +20,13 @@ Rule name
 .PARAMETER Type
 Rule type
 .PARAMETER KeywordMatcher
-Keyword for matching assets (required when type is keyword). Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %.
+Keyword for matching assets (required when type is keyword, unless keyword_matchers is set). Supports wildcard patterns: %.sg, %abc%, %abc.com, abc.com. Wildcards can be defined using %. The value is matched as one pattern: a comma is not a separator. To create several rules in one request, use keyword_matchers.
+.PARAMETER KeywordMatchers
+Keywords for matching assets (type keyword). The request creates one rule for each keyword, with the same name, keyword_rule_type, certificate_fields and cascade settings. Same wildcard patterns as keyword_matcher. Values are trimmed, and empty and duplicate values are ignored. Can be sent with keyword_matcher: the request then creates rules for all the keywords of the two fields. Maximum 500 entries. Each keyword is at most 255 characters.
 .PARAMETER KeywordRuleType
-Keyword rule type (optional, defaults to HOSTNAME when keyword_matcher is provided). HOSTNAME: matches domain/subdomain names. CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names. CNAME and TLS_SSL rules do not cascade to subdomains (cascade_subdomain is ignored).
+Keyword rule type (optional, defaults to HOSTNAME when keyword_matcher or keyword_matchers is provided). HOSTNAME: matches domain/subdomain names. CNAME: matches CNAME DNS record values. TLS_SSL: matches TLS/SSL certificate subject names. CNAME and TLS_SSL rules do not cascade to subdomains (cascade_subdomain is ignored).
+.PARAMETER CertificateFields
+Certificate fields that a TLS_SSL keyword rule matches against (optional, at least one when set). Applies only when keyword_rule_type is TLS_SSL and is ignored otherwise, including when type is not keyword. When omitted, the rule matches the SAN list and the common name.
 .PARAMETER CountryCode
 Geographical location 2-letter country code (ISO 3166-1 alpha-2) for matching IPs (required when type is country). Examples: SG, US, GB, AU
 .PARAMETER Integrations
@@ -52,22 +56,29 @@ function Initialize-CreateClientBusinessUnitRuleDto {
         [String]
         ${KeywordMatcher},
         [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${KeywordMatchers},
+        [Parameter(Position = 4, ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("HOSTNAME", "CNAME", "TLS_SSL")]
         [String]
         ${KeywordRuleType},
-        [Parameter(Position = 4, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 5, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("SUBJECT_ALT_NAME", "COMMON_NAME", "ORGANIZATION")]
+        [String[]]
+        ${CertificateFields},
+        [Parameter(Position = 6, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${CountryCode},
-        [Parameter(Position = 5, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 7, ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${Integrations},
-        [Parameter(Position = 6, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 8, ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${CascadeSubdomain} = $true,
-        [Parameter(Position = 7, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${CascadeIp} = $true,
-        [Parameter(Position = 8, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${IncludeAllIntegrations} = $false
     )
@@ -84,12 +95,22 @@ function Initialize-CreateClientBusinessUnitRuleDto {
             throw "invalid value for 'Type', 'Type' cannot be null."
         }
 
+        if (!$KeywordMatcher -and $KeywordMatcher.length -gt 255) {
+            throw "invalid value for 'KeywordMatcher', the character length must be smaller than or equal to 255."
+        }
+
+        if (!$KeywordMatchers -and $KeywordMatchers.length -gt 500) {
+            throw "invalid value for 'KeywordMatchers', number of items must be less than or equal to 500."
+        }
+
 
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "type" = ${Type}
             "keyword_matcher" = ${KeywordMatcher}
+            "keyword_matchers" = ${KeywordMatchers}
             "keyword_rule_type" = ${KeywordRuleType}
+            "certificate_fields" = ${CertificateFields}
             "country_code" = ${CountryCode}
             "integrations" = ${Integrations}
             "cascade_subdomain" = ${CascadeSubdomain}
@@ -132,7 +153,7 @@ function ConvertFrom-JsonToCreateClientBusinessUnitRuleDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CreateClientBusinessUnitRuleDto
-        $AllProperties = ("name", "type", "keyword_matcher", "keyword_rule_type", "country_code", "integrations", "cascade_subdomain", "cascade_ip", "include_all_integrations")
+        $AllProperties = ("name", "type", "keyword_matcher", "keyword_matchers", "keyword_rule_type", "certificate_fields", "country_code", "integrations", "cascade_subdomain", "cascade_ip", "include_all_integrations")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -161,10 +182,22 @@ function ConvertFrom-JsonToCreateClientBusinessUnitRuleDto {
             $KeywordMatcher = $JsonParameters.PSobject.Properties["keyword_matcher"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "keyword_matchers"))) { #optional property not found
+            $KeywordMatchers = $null
+        } else {
+            $KeywordMatchers = $JsonParameters.PSobject.Properties["keyword_matchers"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "keyword_rule_type"))) { #optional property not found
             $KeywordRuleType = $null
         } else {
             $KeywordRuleType = $JsonParameters.PSobject.Properties["keyword_rule_type"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "certificate_fields"))) { #optional property not found
+            $CertificateFields = $null
+        } else {
+            $CertificateFields = $JsonParameters.PSobject.Properties["certificate_fields"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "country_code"))) { #optional property not found
@@ -201,7 +234,9 @@ function ConvertFrom-JsonToCreateClientBusinessUnitRuleDto {
             "name" = ${Name}
             "type" = ${Type}
             "keyword_matcher" = ${KeywordMatcher}
+            "keyword_matchers" = ${KeywordMatchers}
             "keyword_rule_type" = ${KeywordRuleType}
+            "certificate_fields" = ${CertificateFields}
             "country_code" = ${CountryCode}
             "integrations" = ${Integrations}
             "cascade_subdomain" = ${CascadeSubdomain}

@@ -184,6 +184,7 @@ Class | Method | HTTP request | Description
 *FindingsApi* | [**Get-FindingNotes**](docs/FindingsApi.md#Get-FindingNotes) | **GET** /api/client/findings/show/{id}/notes | List Finding Notes
 *FindingsApi* | [**Get-ListFindings**](docs/FindingsApi.md#Get-ListFindings) | **GET** /api/client/findings/list | List Findings
 *FindingsApi* | [**Start-SpecificFindingRetest**](docs/FindingsApi.md#Start-SpecificFindingRetest) | **POST** /api/client/findings/retest/{finding_id} | Retest Finding
+*FindingsApi* | [**Start-SpecificFindingWafCheck**](docs/FindingsApi.md#Start-SpecificFindingWafCheck) | **POST** /api/client/findings/waf-check/{finding_id} | WAF Check Finding
 *FindingsApi* | [**Update-CustomPropertyFinding**](docs/FindingsApi.md#Update-CustomPropertyFinding) | **PUT** /api/client/findings/show/{id}/custom-property/{customPropertyId} | Update Custom Property
 *FindingsApi* | [**Update-FindingNote**](docs/FindingsApi.md#Update-FindingNote) | **PUT** /api/client/findings/show/{id}/note/{noteId} | Update Finding Note
 *FindingsApi* | [**Update-FindingState**](docs/FindingsApi.md#Update-FindingState) | **POST** /api/client/findings/state/{id} | Update Finding State
@@ -420,6 +421,8 @@ Class | Method | HTTP request | Description
  - [WatchtowrAPI\Model.ClientFindingRetestHistoryFinding](docs/ClientFindingRetestHistoryFinding.md)
  - [WatchtowrAPI\Model.ClientFindingRetestHistoryTriggeredBy](docs/ClientFindingRetestHistoryTriggeredBy.md)
  - [WatchtowrAPI\Model.ClientFindingRetestResponse](docs/ClientFindingRetestResponse.md)
+ - [WatchtowrAPI\Model.ClientFindingWafCheck](docs/ClientFindingWafCheck.md)
+ - [WatchtowrAPI\Model.ClientFindingWafCheckResponse](docs/ClientFindingWafCheckResponse.md)
  - [WatchtowrAPI\Model.ClientIntegrationItemDto](docs/ClientIntegrationItemDto.md)
  - [WatchtowrAPI\Model.ClientIp](docs/ClientIp.md)
  - [WatchtowrAPI\Model.ClientIpData](docs/ClientIpData.md)

@@ -18,7 +18,7 @@ No description available.
 .PARAMETER VarData
 No description available.
 .PARAMETER Rules
-All rules created by this request (use this for multi-rule responses)
+All rules created by this request (use this for multi-rule responses). A keyword request that sends keyword_matchers creates one rule for each keyword.
 .OUTPUTS
 
 ClientBusinessUnitRuleData<PSCustomObject>

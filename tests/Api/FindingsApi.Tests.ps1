@@ -103,6 +103,14 @@ Describe -tag 'WatchtowrAPI' -name 'FindingsApi' {
         }
     }
 
+    Context 'Start-SpecificFindingWafCheck' {
+        It 'Test Start-SpecificFindingWafCheck' {
+            #$TestResult = Start-SpecificFindingWafCheck -FindingId "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'Update-CustomPropertyFinding' {
         It 'Test Update-CustomPropertyFinding' {
             #$TestResult = Update-CustomPropertyFinding -Id "TEST_VALUE" -CustomPropertyId "TEST_VALUE" -UpdateClientCustomPropertyDto "TEST_VALUE"
