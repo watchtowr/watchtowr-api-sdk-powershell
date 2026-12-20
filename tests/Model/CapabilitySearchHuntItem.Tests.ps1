@@ -10,7 +10,7 @@ Describe -tag 'WatchtowrAPI' -name 'CapabilitySearchHuntItem' {
     Context 'CapabilitySearchHuntItem' {
         It 'Initialize-CapabilitySearchHuntItem' {
             # a simple test to create an object
-            #$NewObject = Initialize-CapabilitySearchHuntItem -Id "TEST_VALUE" -Type "TEST_VALUE" -CreatedAt "TEST_VALUE" -UpdatedAt "TEST_VALUE" -TotalFindings "TEST_VALUE" -TotalAssets "TEST_VALUE" -HuntRequestType "TEST_VALUE" -RapidExposureMechanism "TEST_VALUE" -Title "TEST_VALUE" -Status "TEST_VALUE" -CveIds "TEST_VALUE"
+            #$NewObject = Initialize-CapabilitySearchHuntItem -Id "TEST_VALUE" -Type "TEST_VALUE" -CreatedAt "TEST_VALUE" -UpdatedAt "TEST_VALUE" -TotalFindings "TEST_VALUE" -TotalAssets "TEST_VALUE" -HuntRequestType "TEST_VALUE" -RapidExposureMechanism "TEST_VALUE" -Confidence "TEST_VALUE" -Tlp "TEST_VALUE" -Title "TEST_VALUE" -Status "TEST_VALUE" -CveIds "TEST_VALUE"
             #$NewObject | Should -BeOfType CapabilitySearchHuntItem
             #$NewObject.property | Should -Be 0
         }

@@ -31,6 +31,10 @@ Total assets related to this hunt
 Hunt request type
 .PARAMETER RapidExposureMechanism
 Rapid exposure mechanism
+.PARAMETER Confidence
+How sure watchTowr is of the hunt result. watchTowr sets it from the rapid exposure mechanism of the hunt. Null when the hunt has no confidence, when the hunt is not covered, or when hunt confidence is not enabled for your organization.
+.PARAMETER Tlp
+The Traffic Light Protocol (TLP) marking of the hunt.
 .PARAMETER Title
 Title
 .PARAMETER Status
@@ -73,13 +77,21 @@ function Initialize-CapabilitySearchHuntItem {
         [String]
         ${RapidExposureMechanism},
         [Parameter(Position = 8, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("high", "medium")]
+        [String]
+        ${Confidence},
+        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("CLEAR", "GREEN", "AMBER", "AMBER+STRICT", "RED")]
+        [String]
+        ${Tlp},
+        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Title},
-        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("received", "in-progress", "completed", "not-covered", "outdated")]
         [String]
         ${Status},
-        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 12, ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${CveIds}
     )
@@ -112,6 +124,10 @@ function Initialize-CapabilitySearchHuntItem {
             throw "invalid value for 'TotalAssets', 'TotalAssets' cannot be null."
         }
 
+        if ($null -eq $Tlp) {
+            throw "invalid value for 'Tlp', 'Tlp' cannot be null."
+        }
+
         if ($null -eq $Title) {
             throw "invalid value for 'Title', 'Title' cannot be null."
         }
@@ -134,6 +150,8 @@ function Initialize-CapabilitySearchHuntItem {
             "total_assets" = ${TotalAssets}
             "hunt_request_type" = ${HuntRequestType}
             "rapid_exposure_mechanism" = ${RapidExposureMechanism}
+            "confidence" = ${Confidence}
+            "tlp" = ${Tlp}
             "title" = ${Title}
             "status" = ${Status}
             "cve_ids" = ${CveIds}
@@ -174,7 +192,7 @@ function ConvertFrom-JsonToCapabilitySearchHuntItem {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CapabilitySearchHuntItem
-        $AllProperties = ("id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "title", "status", "cve_ids")
+        $AllProperties = ("id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "confidence", "tlp", "title", "status", "cve_ids")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -227,6 +245,18 @@ function ConvertFrom-JsonToCapabilitySearchHuntItem {
             $HuntRequestType = $JsonParameters.PSobject.Properties["hunt_request_type"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "confidence"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'confidence' missing."
+        } else {
+            $Confidence = $JsonParameters.PSobject.Properties["confidence"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tlp"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'tlp' missing."
+        } else {
+            $Tlp = $JsonParameters.PSobject.Properties["tlp"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "title"))) {
             throw "Error! JSON cannot be serialized due to the required property 'title' missing."
         } else {
@@ -260,6 +290,8 @@ function ConvertFrom-JsonToCapabilitySearchHuntItem {
             "total_assets" = ${TotalAssets}
             "hunt_request_type" = ${HuntRequestType}
             "rapid_exposure_mechanism" = ${RapidExposureMechanism}
+            "confidence" = ${Confidence}
+            "tlp" = ${Tlp}
             "title" = ${Title}
             "status" = ${Status}
             "cve_ids" = ${CveIds}

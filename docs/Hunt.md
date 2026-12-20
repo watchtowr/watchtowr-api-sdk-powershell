@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **TotalAssets** | **Int32** | Total assets related to this hunt | 
 **HuntRequestType** | **String** | Hunt request type | 
 **RapidExposureMechanism** | **String** | Rapid exposure mechanism | [optional] 
+**Confidence** | **String** | How sure watchTowr is of the hunt result. watchTowr sets it from the rapid exposure mechanism of the hunt. Null when the hunt has no confidence, when the hunt is not covered, or when hunt confidence is not enabled for your organization. | 
+**Tlp** | **String** | The Traffic Light Protocol (TLP) marking of the hunt. | 
 **Title** | **String** | Title | 
 **Status** | **String** | Status | 
 **Cves** | **String[]** | CVE identifiers linked to this hunt. Empty when no CVEs are linked. | 
@@ -27,6 +29,8 @@ $Hunt = Initialize-WatchtowrAPIHunt  -Id 1 `
  -TotalAssets 10 `
  -HuntRequestType Others `
  -RapidExposureMechanism impactLessPoc `
+ -Confidence high `
+ -Tlp AMBER `
  -Title ... `
  -Status completed `
  -Cves [&quot;CVE-2024-3400&quot;]

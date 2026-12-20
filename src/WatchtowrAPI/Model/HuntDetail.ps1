@@ -31,6 +31,10 @@ Total assets
 Hunt request type
 .PARAMETER RapidExposureMechanism
 Rapid exposure mechanism
+.PARAMETER Confidence
+How sure watchTowr is of the hunt result. watchTowr sets it from the rapid exposure mechanism of the hunt. Null when the hunt has no confidence, when the hunt is not covered, or when hunt confidence is not enabled for your organization.
+.PARAMETER Tlp
+The Traffic Light Protocol (TLP) marking of the hunt.
 .PARAMETER Cves
 CVE identifiers linked to this hunt. Empty when no CVEs are linked.
 .PARAMETER Title
@@ -85,30 +89,38 @@ function Initialize-HuntDetail {
         [String]
         ${RapidExposureMechanism},
         [Parameter(Position = 8, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("high", "medium")]
+        [String]
+        ${Confidence},
+        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("CLEAR", "GREEN", "AMBER", "AMBER+STRICT", "RED")]
+        [String]
+        ${Tlp},
+        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${Cves},
-        [Parameter(Position = 9, ValueFromPipelineByPropertyName = $true)]
-        [String]
-        ${Title},
-        [Parameter(Position = 10, ValueFromPipelineByPropertyName = $true)]
-        [String]
-        ${Description},
         [Parameter(Position = 11, ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${Hypothesis},
+        ${Title},
         [Parameter(Position = 12, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Description},
+        [Parameter(Position = 13, ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Hypothesis},
+        [Parameter(Position = 14, ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${References},
-        [Parameter(Position = 13, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 15, ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${CompletedAt},
-        [Parameter(Position = 14, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 16, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${CompletedBy},
-        [Parameter(Position = 15, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 17, ValueFromPipelineByPropertyName = $true)]
         [String]
         ${RequestedBy},
-        [Parameter(Position = 16, ValueFromPipelineByPropertyName = $true)]
+        [Parameter(Position = 18, ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("received", "in-progress", "completed", "not-covered", "outdated")]
         [String]
         ${Status}
@@ -142,6 +154,10 @@ function Initialize-HuntDetail {
             throw "invalid value for 'TotalAssets', 'TotalAssets' cannot be null."
         }
 
+        if ($null -eq $Tlp) {
+            throw "invalid value for 'Tlp', 'Tlp' cannot be null."
+        }
+
         if ($null -eq $Cves) {
             throw "invalid value for 'Cves', 'Cves' cannot be null."
         }
@@ -164,6 +180,8 @@ function Initialize-HuntDetail {
             "total_assets" = ${TotalAssets}
             "hunt_request_type" = ${HuntRequestType}
             "rapid_exposure_mechanism" = ${RapidExposureMechanism}
+            "confidence" = ${Confidence}
+            "tlp" = ${Tlp}
             "cves" = ${Cves}
             "title" = ${Title}
             "description" = ${Description}
@@ -210,7 +228,7 @@ function ConvertFrom-JsonToHuntDetail {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in HuntDetail
-        $AllProperties = ("id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "cves", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status")
+        $AllProperties = ("id", "type", "created_at", "updated_at", "total_findings", "total_assets", "hunt_request_type", "rapid_exposure_mechanism", "confidence", "tlp", "cves", "title", "description", "hypothesis", "references", "completed_at", "completed_by", "requested_by", "status")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -261,6 +279,18 @@ function ConvertFrom-JsonToHuntDetail {
             throw "Error! JSON cannot be serialized due to the required property 'hunt_request_type' missing."
         } else {
             $HuntRequestType = $JsonParameters.PSobject.Properties["hunt_request_type"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "confidence"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'confidence' missing."
+        } else {
+            $Confidence = $JsonParameters.PSobject.Properties["confidence"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tlp"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'tlp' missing."
+        } else {
+            $Tlp = $JsonParameters.PSobject.Properties["tlp"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "cves"))) {
@@ -332,6 +362,8 @@ function ConvertFrom-JsonToHuntDetail {
             "total_assets" = ${TotalAssets}
             "hunt_request_type" = ${HuntRequestType}
             "rapid_exposure_mechanism" = ${RapidExposureMechanism}
+            "confidence" = ${Confidence}
+            "tlp" = ${Tlp}
             "cves" = ${Cves}
             "title" = ${Title}
             "description" = ${Description}
