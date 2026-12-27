@@ -88,6 +88,7 @@ Class | Method | HTTP request | Description
 *AddAssetApi* | [**Submit-Asset**](docs/AddAssetApi.md#Submit-Asset) | **POST** /api/client/seeddata | Submit Seed Data
 *AdversaryIntelligenceApi* | [**Get-AdversaryIntelligenceDetails**](docs/AdversaryIntelligenceApi.md#Get-AdversaryIntelligenceDetails) | **GET** /api/client/adversary-intelligence/show/{attackerId} | Get Adversary Details
 *AdversaryIntelligenceApi* | [**Get-ListAdversaryIntelligence**](docs/AdversaryIntelligenceApi.md#Get-ListAdversaryIntelligence) | **GET** /api/client/adversary-intelligence/list | List Adversaries
+*AssetsApi* | [**Get-AssetDiscoveryReason**](docs/AssetsApi.md#Get-AssetDiscoveryReason) | **GET** /api/client/assets/{assetType}/show/{id}/discovery-reason | Get Asset Discovery Reason
 *BusinessUnitApi* | [**New-BusinessUnit**](docs/BusinessUnitApi.md#New-BusinessUnit) | **POST** /api/client/business-unit | Create Business Unit
 *BusinessUnitApi* | [**New-BusinessUnitRule**](docs/BusinessUnitApi.md#New-BusinessUnitRule) | **POST** /api/client/business-unit/show/{id}/rule | Create Business Unit Rule
 *BusinessUnitApi* | [**Invoke-DeleteBusinessUnit**](docs/BusinessUnitApi.md#Invoke-DeleteBusinessUnit) | **DELETE** /api/client/business-unit/show/{id} | Delete Business Unit
@@ -401,6 +402,8 @@ Class | Method | HTTP request | Description
  - [WatchtowrAPI\Model.ClientCredentialsLogAffectedAsset](docs/ClientCredentialsLogAffectedAsset.md)
  - [WatchtowrAPI\Model.ClientCredentialsLogCredentials](docs/ClientCredentialsLogCredentials.md)
  - [WatchtowrAPI\Model.ClientCustomProperty](docs/ClientCustomProperty.md)
+ - [WatchtowrAPI\Model.ClientDiscoveryReasonEvidence](docs/ClientDiscoveryReasonEvidence.md)
+ - [WatchtowrAPI\Model.ClientDiscoveryReasonInfo](docs/ClientDiscoveryReasonInfo.md)
  - [WatchtowrAPI\Model.ClientDnsRecord](docs/ClientDnsRecord.md)
  - [WatchtowrAPI\Model.ClientDnsRecordAsset](docs/ClientDnsRecordAsset.md)
  - [WatchtowrAPI\Model.ClientDnsRecordListData](docs/ClientDnsRecordListData.md)

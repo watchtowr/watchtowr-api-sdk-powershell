@@ -929,6 +929,9 @@ Search findings by affected asset.
 .PARAMETER AssetTypes
 Filter findings by a comma-separated list of affected asset types.
 
+.PARAMETER AssetStatuses
+Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored.
+
 .PARAMETER Assignee
 Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee.
 
@@ -1020,40 +1023,43 @@ function Get-ListFindings {
         ${AssetTypes},
         [Parameter(Position = 13, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${Assignee},
+        ${AssetStatuses},
         [Parameter(Position = 14, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${Tags},
+        ${Assignee},
         [Parameter(Position = 15, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [System.Nullable[Boolean]]
-        ${OnlyValidatedExploitable},
+        [String]
+        ${Tags},
         [Parameter(Position = 16, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [System.Nullable[Boolean]]
-        ${OnlyAiDiscovered},
+        ${OnlyValidatedExploitable},
         [Parameter(Position = 17, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [System.Nullable[Boolean]]
-        ${OnlyUnacknowledged},
+        ${OnlyAiDiscovered},
         [Parameter(Position = 18, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [System.Nullable[Boolean]]
+        ${OnlyUnacknowledged},
+        [Parameter(Position = 19, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [ValidateSet("Unknown", "Moderate", "High")]
         [String]
         ${ExploitationRiskLevel},
-        [Parameter(Position = 19, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [String]
-        ${Cve},
         [Parameter(Position = 20, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${CustomPropertyKey},
+        ${Cve},
         [Parameter(Position = 21, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${CustomPropertyValue},
+        ${CustomPropertyKey},
         [Parameter(Position = 22, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${ExcludeCustomPropertyKey},
+        ${CustomPropertyValue},
         [Parameter(Position = 23, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${ExcludeCustomPropertyKey},
+        [Parameter(Position = 24, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [ValidateSet("id", "created_at", "updated_at", "last_seen")]
         [String]
         ${SortBy},
-        [Parameter(Position = 24, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [Parameter(Position = 25, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [ValidateSet("ASC", "DESC")]
         [String]
         ${SortOrder},
@@ -1130,6 +1136,10 @@ function Get-ListFindings {
 
         if ($AssetTypes) {
             $LocalVarQueryParameters['assetTypes'] = $AssetTypes
+        }
+
+        if ($AssetStatuses) {
+            $LocalVarQueryParameters['assetStatuses'] = $AssetStatuses
         }
 
         if ($Assignee) {

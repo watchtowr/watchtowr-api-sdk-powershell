@@ -16,9 +16,9 @@ No summary available.
 No description available.
 
 .PARAMETER Id
-No description available.
+The ID of the user who wrote the note. Null when a service account wrote it.
 .PARAMETER Name
-No description available.
+The name of the author. Null when it is not known.
 .OUTPUTS
 
 ClientNoteAuthor<PSCustomObject>
@@ -28,7 +28,7 @@ function Initialize-ClientNoteAuthor {
     [CmdletBinding()]
     Param (
         [Parameter(Position = 0, ValueFromPipelineByPropertyName = $true)]
-        [Int64]
+        [System.Nullable[Int64]]
         ${Id},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true)]
         [String]
@@ -38,14 +38,6 @@ function Initialize-ClientNoteAuthor {
     Process {
         'Creating PSCustomObject: WatchtowrAPI => ClientNoteAuthor' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
-
-        if ($null -eq $Id) {
-            throw "invalid value for 'Id', 'Id' cannot be null."
-        }
-
-        if ($null -eq $Name) {
-            throw "invalid value for 'Name', 'Name' cannot be null."
-        }
 
 
         $PSO = [PSCustomObject]@{

@@ -3,8 +3,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **Int64** |  | 
-**Name** | **String** |  | 
+**Id** | **Int64** | The ID of the user who wrote the note. Null when a service account wrote it. | 
+**Name** | **String** | The name of the author. Null when it is not known. | 
 
 ## Examples
 

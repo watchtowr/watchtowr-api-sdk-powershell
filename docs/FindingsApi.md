@@ -521,6 +521,7 @@ Name | Type | Description  | Notes
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Severities] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-AssetTitle] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-AssetTypes] <String><br>
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-AssetStatuses] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Assignee] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-Tags] <String><br>
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-OnlyValidatedExploitable] <System.Nullable[Boolean]><br>
@@ -556,6 +557,7 @@ $FindingTitle = "Valid%20Credentials%20Discovered" # String | Search findings by
 $Severities = "critical" # String | Filter findings by a list of comma-separated severities they're tagged with. (optional)
 $AssetTitle = "www.watchTowr.com" # String | Search findings by affected asset. (optional)
 $AssetTypes = "domain" # String | Filter findings by a comma-separated list of affected asset types. (optional)
+$AssetStatuses = "verified,Unregistered,Parked,Incorrect Identification,pending,VerifiedOutOfScope,VerifiedReducedAttack,Tracked,CDN,Hanging Cloud IP,VerifiedHoneypot,Third Party" # String | Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are 'verified', 'Unregistered', 'Parked', 'Incorrect Identification', 'pending', 'VerifiedOutOfScope', 'VerifiedReducedAttack', 'Tracked', 'CDN', 'Hanging Cloud IP', 'VerifiedHoneypot', 'Third Party'. Values are case-sensitive and spaces around commas are ignored. (optional)
 $Assignee = "John Smith" # String | Filter findings by assignee. To filter findings that don't have an assignee, please use assignee=No Assignee. (optional)
 $Tags = "CISA-KEV,Defacement,Credentials" # String | Filter findings by a comma-separated list of tags. (optional)
 $OnlyValidatedExploitable = $true # Boolean | Filter to only show findings validated as exploitable. (optional)
@@ -571,7 +573,7 @@ $SortOrder = "ASC" # String | The direction to sort findings in. Defaults to `DE
 
 # List Findings
 try {
-    $Result = Get-ListFindings -Page $Page -PageSize $PageSize -CreatedFrom $CreatedFrom -CreatedTo $CreatedTo -UpdatedFrom $UpdatedFrom -UpdatedTo $UpdatedTo -Statuses $Statuses -BusinessUnitIds $BusinessUnitIds -FindingImpactThreshold $FindingImpactThreshold -FindingTitle $FindingTitle -Severities $Severities -AssetTitle $AssetTitle -AssetTypes $AssetTypes -Assignee $Assignee -Tags $Tags -OnlyValidatedExploitable $OnlyValidatedExploitable -OnlyAiDiscovered $OnlyAiDiscovered -OnlyUnacknowledged $OnlyUnacknowledged -ExploitationRiskLevel $ExploitationRiskLevel -Cve $Cve -CustomPropertyKey $CustomPropertyKey -CustomPropertyValue $CustomPropertyValue -ExcludeCustomPropertyKey $ExcludeCustomPropertyKey -SortBy $SortBy -SortOrder $SortOrder
+    $Result = Get-ListFindings -Page $Page -PageSize $PageSize -CreatedFrom $CreatedFrom -CreatedTo $CreatedTo -UpdatedFrom $UpdatedFrom -UpdatedTo $UpdatedTo -Statuses $Statuses -BusinessUnitIds $BusinessUnitIds -FindingImpactThreshold $FindingImpactThreshold -FindingTitle $FindingTitle -Severities $Severities -AssetTitle $AssetTitle -AssetTypes $AssetTypes -AssetStatuses $AssetStatuses -Assignee $Assignee -Tags $Tags -OnlyValidatedExploitable $OnlyValidatedExploitable -OnlyAiDiscovered $OnlyAiDiscovered -OnlyUnacknowledged $OnlyUnacknowledged -ExploitationRiskLevel $ExploitationRiskLevel -Cve $Cve -CustomPropertyKey $CustomPropertyKey -CustomPropertyValue $CustomPropertyValue -ExcludeCustomPropertyKey $ExcludeCustomPropertyKey -SortBy $SortBy -SortOrder $SortOrder
 } catch {
     Write-Host ("Exception occurred when calling Get-ListFindings: {0}" -f ($_.ErrorDetails | ConvertFrom-Json))
     Write-Host ("Response headers: {0}" -f ($_.Exception.Response.Headers | ConvertTo-Json))
@@ -595,6 +597,7 @@ Name | Type | Description  | Notes
  **Severities** | **String**| Filter findings by a list of comma-separated severities they&#39;re tagged with. | [optional] 
  **AssetTitle** | **String**| Search findings by affected asset. | [optional] 
  **AssetTypes** | **String**| Filter findings by a comma-separated list of affected asset types. | [optional] 
+ **AssetStatuses** | **String**| Filter findings by a comma-separated list of asset statuses. Ports use the status of their parent IP. Valid values are &#39;verified&#39;, &#39;Unregistered&#39;, &#39;Parked&#39;, &#39;Incorrect Identification&#39;, &#39;pending&#39;, &#39;VerifiedOutOfScope&#39;, &#39;VerifiedReducedAttack&#39;, &#39;Tracked&#39;, &#39;CDN&#39;, &#39;Hanging Cloud IP&#39;, &#39;VerifiedHoneypot&#39;, &#39;Third Party&#39;. Values are case-sensitive and spaces around commas are ignored. | [optional] 
  **Assignee** | **String**| Filter findings by assignee. To filter findings that don&#39;t have an assignee, please use assignee&#x3D;No Assignee. | [optional] 
  **Tags** | **String**| Filter findings by a comma-separated list of tags. | [optional] 
  **OnlyValidatedExploitable** | **Boolean**| Filter to only show findings validated as exploitable. | [optional] 

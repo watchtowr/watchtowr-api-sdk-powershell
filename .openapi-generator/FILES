@@ -25,6 +25,7 @@ docs/AssetBusinessUnitDto.md
 docs/AssetBusinessUnitIdsDTO.md
 docs/AssetCriticalityAlreadySetConflictErrorResponse.md
 docs/AssetId.md
+docs/AssetsApi.md
 docs/AssetsListResponse.md
 docs/AttackSurfaceDto.md
 docs/AttackSurfaceResiliencyDto.md
@@ -69,6 +70,8 @@ docs/ClientCredentialsLog.md
 docs/ClientCredentialsLogAffectedAsset.md
 docs/ClientCredentialsLogCredentials.md
 docs/ClientCustomProperty.md
+docs/ClientDiscoveryReasonEvidence.md
+docs/ClientDiscoveryReasonInfo.md
 docs/ClientDnsRecord.md
 docs/ClientDnsRecordAsset.md
 docs/ClientDnsRecordListData.md
@@ -356,6 +359,7 @@ src/WatchtowrAPI/Api/ActiveDefenseLibraryApi.ps1
 src/WatchtowrAPI/Api/ActivityLogApi.ps1
 src/WatchtowrAPI/Api/AddAssetApi.ps1
 src/WatchtowrAPI/Api/AdversaryIntelligenceApi.ps1
+src/WatchtowrAPI/Api/AssetsApi.ps1
 src/WatchtowrAPI/Api/BusinessUnitApi.ps1
 src/WatchtowrAPI/Api/CapabilitySearchApi.ps1
 src/WatchtowrAPI/Api/CertificatesApi.ps1
@@ -448,6 +452,8 @@ src/WatchtowrAPI/Model/ClientCredentialsLog.ps1
 src/WatchtowrAPI/Model/ClientCredentialsLogAffectedAsset.ps1
 src/WatchtowrAPI/Model/ClientCredentialsLogCredentials.ps1
 src/WatchtowrAPI/Model/ClientCustomProperty.ps1
+src/WatchtowrAPI/Model/ClientDiscoveryReasonEvidence.ps1
+src/WatchtowrAPI/Model/ClientDiscoveryReasonInfo.ps1
 src/WatchtowrAPI/Model/ClientDnsRecord.ps1
 src/WatchtowrAPI/Model/ClientDnsRecordAsset.ps1
 src/WatchtowrAPI/Model/ClientDnsRecordListData.ps1
@@ -713,6 +719,7 @@ tests/Api/ActiveDefenseLibraryApi.Tests.ps1
 tests/Api/ActivityLogApi.Tests.ps1
 tests/Api/AddAssetApi.Tests.ps1
 tests/Api/AdversaryIntelligenceApi.Tests.ps1
+tests/Api/AssetsApi.Tests.ps1
 tests/Api/BusinessUnitApi.Tests.ps1
 tests/Api/CapabilitySearchApi.Tests.ps1
 tests/Api/CertificatesApi.Tests.ps1
@@ -804,6 +811,8 @@ tests/Model/ClientCredentialsLog.Tests.ps1
 tests/Model/ClientCredentialsLogAffectedAsset.Tests.ps1
 tests/Model/ClientCredentialsLogCredentials.Tests.ps1
 tests/Model/ClientCustomProperty.Tests.ps1
+tests/Model/ClientDiscoveryReasonEvidence.Tests.ps1
+tests/Model/ClientDiscoveryReasonInfo.Tests.ps1
 tests/Model/ClientDnsRecord.Tests.ps1
 tests/Model/ClientDnsRecordAsset.Tests.ps1
 tests/Model/ClientDnsRecordListData.Tests.ps1
